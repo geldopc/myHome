@@ -1,0 +1,27 @@
+{
+  "name": "myhome",
+  "private": true,
+  "version": "0.0.1",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.2",
+    "husky": "9.1.7",
+    "lefthook": "2.1.9",
+    "turbo": "2.10.3",
+    "typescript": "6.0.3"
+  }
+}

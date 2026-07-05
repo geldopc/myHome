@@ -1,0 +1,20 @@
+{
+  "name": "@myhome/core",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check ."
+  },
+  "dependencies": {
+    "@myhome/config": "0.0.1",
+    "fastify": "5.10.0"
+  },
+  "devDependencies": {
+    "tsx": "4.23.0"
+  }
+}
