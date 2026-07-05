@@ -64,10 +64,195 @@
       "correctness": {
         "noUnusedVariables": "error",
         "noUnusedImports": "error"
-      },
-      "nursery": {
-        "noRestrictedImports": "error"
       }
     }
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["apps/gateway/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  { "group": ["**/apps/core/**", "*core/**", "**/core/src/**"] },
+                  {
+                    "group": [
+                      "**/apps/gamification/**",
+                      "*gamification/**",
+                      "**/gamification/src/**"
+                    ]
+                  },
+                  {
+                    "group": [
+                      "**/apps/notification/**",
+                      "*notification/**",
+                      "**/notification/src/**"
+                    ]
+                  },
+                  { "group": ["**/apps/mobile/**", "*mobile/**", "**/mobile/src/**"] },
+                  { "group": ["**/apps/tv/**", "*tv/**", "**/tv/src/**"] }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["apps/core/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  { "group": ["**/apps/gateway/**", "*gateway/**", "**/gateway/src/**"] },
+                  {
+                    "group": [
+                      "**/apps/gamification/**",
+                      "*gamification/**",
+                      "**/gamification/src/**"
+                    ]
+                  },
+                  {
+                    "group": [
+                      "**/apps/notification/**",
+                      "*notification/**",
+                      "**/notification/src/**"
+                    ]
+                  },
+                  { "group": ["**/apps/mobile/**", "*mobile/**", "**/mobile/src/**"] },
+                  { "group": ["**/apps/tv/**", "*tv/**", "**/tv/src/**"] }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["apps/gamification/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  { "group": ["**/apps/gateway/**", "*gateway/**", "**/gateway/src/**"] },
+                  { "group": ["**/apps/core/**", "*core/**", "**/core/src/**"] },
+                  {
+                    "group": [
+                      "**/apps/notification/**",
+                      "*notification/**",
+                      "**/notification/src/**"
+                    ]
+                  },
+                  { "group": ["**/apps/mobile/**", "*mobile/**", "**/mobile/src/**"] },
+                  { "group": ["**/apps/tv/**", "*tv/**", "**/tv/src/**"] }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["apps/notification/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  { "group": ["**/apps/gateway/**", "*gateway/**", "**/gateway/src/**"] },
+                  { "group": ["**/apps/core/**", "*core/**", "**/core/src/**"] },
+                  {
+                    "group": [
+                      "**/apps/gamification/**",
+                      "*gamification/**",
+                      "**/gamification/src/**"
+                    ]
+                  },
+                  { "group": ["**/apps/mobile/**", "*mobile/**", "**/mobile/src/**"] },
+                  { "group": ["**/apps/tv/**", "*tv/**", "**/tv/src/**"] }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["apps/mobile/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  { "group": ["**/apps/gateway/**", "*gateway/**", "**/gateway/src/**"] },
+                  { "group": ["**/apps/core/**", "*core/**", "**/core/src/**"] },
+                  {
+                    "group": [
+                      "**/apps/gamification/**",
+                      "*gamification/**",
+                      "**/gamification/src/**"
+                    ]
+                  },
+                  {
+                    "group": [
+                      "**/apps/notification/**",
+                      "*notification/**",
+                      "**/notification/src/**"
+                    ]
+                  },
+                  { "group": ["**/apps/tv/**", "*tv/**", "**/tv/src/**"] }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["apps/tv/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  { "group": ["**/apps/gateway/**", "*gateway/**", "**/gateway/src/**"] },
+                  { "group": ["**/apps/core/**", "*core/**", "**/core/src/**"] },
+                  {
+                    "group": [
+                      "**/apps/gamification/**",
+                      "*gamification/**",
+                      "**/gamification/src/**"
+                    ]
+                  },
+                  {
+                    "group": [
+                      "**/apps/notification/**",
+                      "*notification/**",
+                      "**/notification/src/**"
+                    ]
+                  },
+                  { "group": ["**/apps/mobile/**", "*mobile/**", "**/mobile/src/**"] }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }
