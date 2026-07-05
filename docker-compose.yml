@@ -1,0 +1,152 @@
+# DEV-ONLY docker-compose file.
+#
+# This file exists purely for local development convenience: it spins up
+# local Postgres containers and NATS so the four backend apps can run without
+# any cloud dependency. It is never used in production.
+#
+# Per ADR-006, production databases are managed Neon Postgres instances
+# (GATEWAY_DATABASE_URL / CORE_DATABASE_URL / GAMIFICATION_DATABASE_URL point
+# at Neon connection strings in prod). The three postgres-* services below
+# are local stand-ins for those same three logical databases during dev only.
+#
+# Usage: docker compose up
+
+services:
+  postgres-auth:
+    image: postgres:16-alpine
+    container_name: myhome-postgres-auth
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: myhome_auth
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-auth-data:/var/lib/postgresql/data
+
+  postgres-core:
+    image: postgres:16-alpine
+    container_name: myhome-postgres-core
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: myhome_core
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres-core-data:/var/lib/postgresql/data
+
+  postgres-gamification:
+    image: postgres:16-alpine
+    container_name: myhome-postgres-gamification
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: myhome_gamification
+    ports:
+      - "5434:5432"
+    volumes:
+      - postgres-gamification-data:/var/lib/postgresql/data
+
+  nats:
+    image: nats:2-alpine
+    container_name: myhome-nats
+    restart: unless-stopped
+    ports:
+      - "4222:4222"
+      - "8222:8222"
+
+  gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+      args:
+        APP_NAME: gateway
+    container_name: myhome-gateway
+    depends_on:
+      - postgres-auth
+      - nats
+    environment:
+      GATEWAY_PORT: 4000
+      GATEWAY_DATABASE_URL: postgres://postgres:postgres@postgres-auth:5432/myhome_auth
+      NATS_URL: nats://nats:4222
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET}
+      APPLE_CLIENT_ID: ${APPLE_CLIENT_ID}
+      APPLE_CLIENT_SECRET: ${APPLE_CLIENT_SECRET}
+    ports:
+      - "4000:4000"
+    volumes:
+      - .:/repo
+      - /repo/node_modules
+    command: sh -c "npm run dev --workspace=@myhome/gateway"
+
+  core:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+      args:
+        APP_NAME: core
+    container_name: myhome-core
+    depends_on:
+      - postgres-core
+      - nats
+    environment:
+      CORE_PORT: 4001
+      CORE_DATABASE_URL: postgres://postgres:postgres@postgres-core:5432/myhome_core
+      NATS_URL: nats://nats:4222
+    ports:
+      - "4001:4001"
+    volumes:
+      - .:/repo
+      - /repo/node_modules
+    command: sh -c "npm run dev --workspace=@myhome/core"
+
+  gamification:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+      args:
+        APP_NAME: gamification
+    container_name: myhome-gamification
+    depends_on:
+      - postgres-gamification
+      - nats
+    environment:
+      GAMIFICATION_PORT: 4002
+      GAMIFICATION_DATABASE_URL: postgres://postgres:postgres@postgres-gamification:5432/myhome_gamification
+      NATS_URL: nats://nats:4222
+    ports:
+      - "4002:4002"
+    volumes:
+      - .:/repo
+      - /repo/node_modules
+    command: sh -c "npm run dev --workspace=@myhome/gamification"
+
+  notification:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+      args:
+        APP_NAME: notification
+    container_name: myhome-notification
+    depends_on:
+      - nats
+    environment:
+      NOTIFICATION_PORT: 4003
+      NATS_URL: nats://nats:4222
+    ports:
+      - "4003:4003"
+    volumes:
+      - .:/repo
+      - /repo/node_modules
+    command: sh -c "npm run dev --workspace=@myhome/notification"
+
+volumes:
+  postgres-auth-data:
+  postgres-core-data:
+  postgres-gamification-data:
