@@ -22,7 +22,8 @@ enum MemberRole {
 
 enum TaskStatus {
   PENDING
-  COMPLETED
+  DOING
+  DONE
   EXPIRED
 }
 
@@ -79,7 +80,8 @@ model Task {
   assigneeMember       Member?    @relation("TaskAssignee", fields: [assigneeMemberId], references: [id])
   completedByMemberId  String?
   completedByMember    Member?    @relation("TaskCompletedBy", fields: [completedByMemberId], references: [id])
-  completedAt          DateTime?
+  startedAt            DateTime?
+  finishedAt           DateTime?
   createdAt            DateTime   @default(now())
   updatedAt            DateTime   @updatedAt
 

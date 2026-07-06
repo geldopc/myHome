@@ -1,4 +1,5 @@
 import { householdRouter } from "./household.js";
+import { taskRouter } from "./task.js";
 import { publicProcedure, router } from "./trpc.js";
 
 export const appRouter = router({
@@ -8,6 +9,7 @@ export const appRouter = router({
     timestamp: new Date().toISOString(),
   })),
   household: householdRouter,
+  task: taskRouter,
 });
 
 export type AppRouter = typeof appRouter;
