@@ -1,0 +1,90 @@
+generator client {
+  provider = "prisma-client-js"
+  // Distinct output per app — the npm workspace hoists a single shared
+  // node_modules/@prisma/client by default, which would silently clobber
+  // apps/gateway's generated client (different models) if both used it.
+  output = "../generated/prisma"
+}
+
+// Connection URL is supplied via prisma.config.ts (Prisma 7 no longer
+// supports `url` directly in the datasource block) — see ../prisma.config.ts,
+// which reads CORE_DATABASE_URL.
+datasource db {
+  provider = "postgresql"
+}
+
+enum MemberRole {
+  ADMIN
+  MEMBER
+  TREASURER
+  VIEWER
+}
+
+enum TaskStatus {
+  PENDING
+  COMPLETED
+  EXPIRED
+}
+
+model Household {
+  id            String         @id @default(cuid())
+  name          String         @db.VarChar(60)
+  inviteCode    String         @unique
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  members       Member[]
+  taskTemplates TaskTemplate[]
+  tasks         Task[]
+
+  @@map("households")
+}
+
+model Member {
+  id          String   @id @default(cuid())
+  householdId String
+  household   Household @relation(fields: [householdId], references: [id])
+  // userId references a user record in the separate gateway/auth database (better-auth) —
+  // there is no real FK across databases, this is just a stored id value.
+  userId      String
+  role        MemberRole @default(MEMBER)
+  joinedAt    DateTime @default(now())
+
+  assignedTasks  Task[] @relation("TaskAssignee")
+  completedTasks Task[] @relation("TaskCompletedBy")
+
+  @@index([householdId])
+  @@map("members")
+}
+
+model TaskTemplate {
+  id            String   @id @default(cuid())
+  householdId   String
+  household     Household @relation(fields: [householdId], references: [id])
+  name          String   @db.VarChar(120)
+  defaultPoints Int
+  createdAt     DateTime @default(now())
+
+  @@index([householdId])
+  @@map("task_templates")
+}
+
+model Task {
+  id                   String     @id @default(cuid())
+  householdId          String
+  household            Household  @relation(fields: [householdId], references: [id])
+  title                String     @db.VarChar(120)
+  pointValue           Int
+  status               TaskStatus @default(PENDING)
+  assigneeMemberId     String?
+  assigneeMember       Member?    @relation("TaskAssignee", fields: [assigneeMemberId], references: [id])
+  completedByMemberId  String?
+  completedByMember    Member?    @relation("TaskCompletedBy", fields: [completedByMemberId], references: [id])
+  completedAt          DateTime?
+  createdAt            DateTime   @default(now())
+  updatedAt            DateTime   @updatedAt
+
+  @@index([householdId])
+  @@index([assigneeMemberId])
+  @@index([completedByMemberId])
+  @@map("tasks")
+}
