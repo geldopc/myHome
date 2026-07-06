@@ -11,9 +11,7 @@ app.get("/healthz", async () => ({
   timestamp: new Date().toISOString(),
 }));
 
-app
-  .listen({ port: env.NOTIFICATION_PORT, host: "0.0.0.0" })
-  .catch((error: unknown) => {
-    app.log.error(error);
-    process.exit(1);
-  });
+app.listen({ port: env.NOTIFICATION_PORT, host: "0.0.0.0" }).catch((error: unknown) => {
+  app.log.error(error);
+  process.exit(1);
+});

@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import type { ReactNode } from "react";
+import { StyleSheet, Text, View } from "react-native";
 
 export type ErrorStateProps = {
   title: string;
@@ -19,15 +19,15 @@ export function ErrorState({ title, retry, id, testID }: ErrorStateProps) {
 
 const styles = StyleSheet.create({
   container: {
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     padding: 24,
   },
   title: {
     fontSize: 16,
-    fontWeight: '600',
-    color: '#000000',
-    textAlign: 'center',
+    fontWeight: "600",
+    color: "#000000",
+    textAlign: "center",
   },
   retry: {
     marginTop: 16,

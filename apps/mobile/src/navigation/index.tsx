@@ -1,10 +1,10 @@
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
-import { PointsAwardedFeedback } from '../screens/PointsAwardedFeedback';
-import { TaskCompleteConfirm } from '../screens/TaskCompleteConfirm';
-import { TaskCreate } from '../screens/TaskCreate';
-import { TaskDetail } from '../screens/TaskDetail';
-import { TaskList } from '../screens/TaskList';
+import { PointsAwardedFeedback } from "../screens/PointsAwardedFeedback";
+import { TaskCompleteConfirm } from "../screens/TaskCompleteConfirm";
+import { TaskCreate } from "../screens/TaskCreate";
+import { TaskDetail } from "../screens/TaskDetail";
+import { TaskList } from "../screens/TaskList";
 
 export type RootStackParamList = {
   TaskList: undefined;
@@ -25,12 +25,9 @@ export function RootNavigator() {
       <Stack.Screen
         name="TaskCompleteConfirm"
         component={TaskCompleteConfirm}
-        options={{ presentation: 'modal' }}
+        options={{ presentation: "modal" }}
       />
-      <Stack.Screen
-        name="PointsAwardedFeedback"
-        component={PointsAwardedFeedback}
-      />
+      <Stack.Screen name="PointsAwardedFeedback" component={PointsAwardedFeedback} />
     </Stack.Navigator>
   );
 }

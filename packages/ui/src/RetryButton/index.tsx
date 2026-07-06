@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { Pressable, StyleSheet, Text } from "react-native";
 
 export type RetryButtonProps = {
   label: string;
@@ -25,19 +25,19 @@ export function RetryButton({ label, onPress, disabled = false, id, testID }: Re
 const styles = StyleSheet.create({
   container: {
     borderWidth: 1,
-    borderColor: '#000000',
+    borderColor: "#000000",
     borderRadius: 8,
     paddingHorizontal: 16,
     paddingVertical: 10,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
   },
   containerDisabled: {
-    borderColor: '#CCCCCC',
+    borderColor: "#CCCCCC",
   },
   text: {
     fontSize: 14,
-    fontWeight: '600',
-    color: '#000000',
+    fontWeight: "600",
+    color: "#000000",
   },
 });

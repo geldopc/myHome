@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import type { ReactNode } from "react";
+import { StyleSheet, Text, View } from "react-native";
 
 export type ConfirmDialogProps = {
   title: string;
@@ -31,28 +31,28 @@ export function ConfirmDialog({
 const styles = StyleSheet.create({
   container: {
     borderWidth: 1,
-    borderColor: '#000000',
+    borderColor: "#000000",
     borderRadius: 12,
     padding: 16,
   },
   title: {
     fontSize: 17,
-    fontWeight: '600',
-    color: '#000000',
+    fontWeight: "600",
+    color: "#000000",
   },
   body: {
     marginTop: 8,
     fontSize: 14,
-    color: '#000000',
+    color: "#000000",
   },
   error: {
     marginTop: 8,
     fontSize: 13,
-    color: '#000000',
+    color: "#000000",
   },
   actions: {
-    flexDirection: 'row',
-    justifyContent: 'flex-end',
+    flexDirection: "row",
+    justifyContent: "flex-end",
     marginTop: 16,
     gap: 8,
   },

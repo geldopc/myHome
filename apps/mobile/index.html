@@ -15,15 +15,16 @@
     <div id="root"></div>
     <script>
       window.__capturedErrors = [];
+      // biome-ignore lint/suspicious/noConsole: intentional debug scaffold capturing console errors for the web preview
       const origError = console.error;
-      console.error = function (...args) {
+      console.error = (...args) => {
         window.__capturedErrors.push(
-          args.map((a) => (a && a.stack ? a.stack : String(a))).join(" | "),
+          args.map((a) => (a?.stack ? a.stack : String(a))).join(" | "),
         );
         origError.apply(console, args);
       };
       window.addEventListener("error", (e) => {
-        window.__capturedErrors.push("window.onerror: " + (e.error && e.error.stack ? e.error.stack : e.message));
+        window.__capturedErrors.push(`window.onerror: ${e.error?.stack ? e.error.stack : e.message}`);
       });
     </script>
     <script type="module" src="/src/web/main.tsx"></script>

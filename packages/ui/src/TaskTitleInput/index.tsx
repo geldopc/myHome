@@ -1,4 +1,4 @@
-import { StyleSheet, Text, TextInput, View } from 'react-native';
+import { StyleSheet, Text, TextInput, View } from "react-native";
 
 export type TaskTitleInputProps = {
   label: string;
@@ -40,22 +40,22 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: 13,
-    fontWeight: '600',
-    color: '#000000',
+    fontWeight: "600",
+    color: "#000000",
     marginBottom: 4,
   },
   input: {
     borderWidth: 1,
-    borderColor: '#000000',
+    borderColor: "#000000",
     borderRadius: 8,
     paddingHorizontal: 12,
     paddingVertical: 8,
     fontSize: 14,
-    color: '#000000',
+    color: "#000000",
   },
   error: {
     marginTop: 4,
     fontSize: 12,
-    color: '#000000',
+    color: "#000000",
   },
 });

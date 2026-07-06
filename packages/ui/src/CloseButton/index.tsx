@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { Pressable, StyleSheet, Text } from "react-native";
 
 export type CloseButtonProps = {
   label?: string;
@@ -7,7 +7,7 @@ export type CloseButtonProps = {
   testID?: string;
 };
 
-export function CloseButton({ label = '✕', onPress, id, testID }: CloseButtonProps) {
+export function CloseButton({ label = "✕", onPress, id, testID }: CloseButtonProps) {
   return (
     <Pressable id={id} testID={testID} onPress={onPress} style={styles.container}>
       <Text style={styles.text}>{label}</Text>
@@ -19,11 +19,11 @@ const styles = StyleSheet.create({
   container: {
     width: 32,
     height: 32,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
   },
   text: {
     fontSize: 16,
-    color: '#000000',
+    color: "#000000",
   },
 });

@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from "react-native";
 
 export type AssigneeOption = {
   id: string;
@@ -56,32 +56,32 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: 13,
-    fontWeight: '600',
-    color: '#000000',
+    fontWeight: "600",
+    color: "#000000",
     marginBottom: 4,
   },
   option: {
     borderWidth: 1,
-    borderColor: '#CCCCCC',
+    borderColor: "#CCCCCC",
     borderRadius: 8,
     paddingHorizontal: 12,
     paddingVertical: 8,
     marginBottom: 6,
   },
   optionSelected: {
-    borderColor: '#000000',
+    borderColor: "#000000",
   },
   optionText: {
     fontSize: 14,
-    color: '#000000',
+    color: "#000000",
   },
   emptyMessage: {
     fontSize: 13,
-    color: '#666666',
+    color: "#666666",
   },
   error: {
     marginTop: 4,
     fontSize: 12,
-    color: '#000000',
+    color: "#000000",
   },
 });

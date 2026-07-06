@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from "react-native";
 
 export type AssigneeTagProps = {
   name: string;
@@ -22,26 +22,26 @@ export function AssigneeTag({ name, initials, id, testID }: AssigneeTagProps) {
 
 const styles = StyleSheet.create({
   container: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
   },
   avatar: {
     width: 24,
     height: 24,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#000000',
-    alignItems: 'center',
-    justifyContent: 'center',
+    borderColor: "#000000",
+    alignItems: "center",
+    justifyContent: "center",
     marginRight: 8,
   },
   avatarText: {
     fontSize: 11,
-    fontWeight: '600',
-    color: '#000000',
+    fontWeight: "600",
+    color: "#000000",
   },
   name: {
     fontSize: 14,
-    color: '#000000',
+    color: "#000000",
   },
 });

@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from "react-native";
 
 export type PointsBadgeProps = {
   points: number;
@@ -10,13 +10,9 @@ export type PointsBadgeProps = {
 
 export function PointsBadge({ points, label, muted = false, id, testID }: PointsBadgeProps) {
   return (
-    <View
-      id={id}
-      testID={testID}
-      style={[styles.container, muted ? styles.containerMuted : null]}
-    >
+    <View id={id} testID={testID} style={[styles.container, muted ? styles.containerMuted : null]}>
       <Text style={[styles.text, muted ? styles.textMuted : null]}>
-        {label ? `${label} ` : ''}
+        {label ? `${label} ` : ""}
         {points}
       </Text>
     </View>
@@ -27,20 +23,20 @@ const styles = StyleSheet.create({
   container: {
     borderRadius: 999,
     borderWidth: 1,
-    borderColor: '#000000',
+    borderColor: "#000000",
     paddingHorizontal: 10,
     paddingVertical: 4,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: "#FFFFFF",
   },
   containerMuted: {
-    borderColor: '#CCCCCC',
+    borderColor: "#CCCCCC",
   },
   text: {
     fontSize: 13,
-    fontWeight: '600',
-    color: '#000000',
+    fontWeight: "600",
+    color: "#000000",
   },
   textMuted: {
-    color: '#999999',
+    color: "#999999",
   },
 });

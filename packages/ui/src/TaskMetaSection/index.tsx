@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from "react-native";
 
 export type TaskMetaSectionProps = {
   assigneeName: string;
@@ -30,7 +30,7 @@ const styles = StyleSheet.create({
   },
   row: {
     fontSize: 14,
-    color: '#000000',
+    color: "#000000",
     marginVertical: 4,
   },
 });
