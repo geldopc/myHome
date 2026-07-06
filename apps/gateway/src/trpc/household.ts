@@ -5,7 +5,16 @@ import { protectedProcedure, router } from "./trpc.js";
 
 const env = loadEnv(gatewayEnvSchema);
 
-type MemberRole = "ADMIN" | "MEMBER" | "TREASURER" | "VIEWER";
+const memberRoleSchema = z.enum(["ADMIN", "MEMBER", "TREASURER", "VIEWER"]);
+type MemberRole = z.infer<typeof memberRoleSchema>;
+
+type Member = {
+  id: string;
+  householdId: string;
+  userId: string;
+  role: MemberRole;
+  joinedAt: string;
+};
 
 type Household = {
   id: string;
@@ -13,13 +22,7 @@ type Household = {
   inviteCode: string;
   createdAt: string;
   updatedAt: string;
-  members: Array<{
-    id: string;
-    householdId: string;
-    userId: string;
-    role: MemberRole;
-    joinedAt: string;
-  }>;
+  members: Member[];
 };
 
 export const householdRouter = router({
@@ -31,12 +34,62 @@ export const householdRouter = router({
         env.CORE_SERVICE_URL,
         "/households",
         env.INTERNAL_SERVICE_SECRET,
+        { method: "POST", body: { name: input.name, userId: ctx.user.id } },
+      );
+      return result.data.household;
+    }),
+
+  // inviteCode: joinByCode (Épico 3, P1).
+  join: protectedProcedure
+    .input(z.object({ inviteCode: z.string().min(1) }))
+    .mutation(async ({ ctx, input }) => {
+      const result = await callService<{ household: Household; member: Member }>(
+        env.CORE_SERVICE_URL,
+        "/households/join",
+        env.INTERNAL_SERVICE_SECRET,
+        { method: "POST", body: { inviteCode: input.inviteCode, userId: ctx.user.id } },
+      );
+      return result.data;
+    }),
+
+  // inviteCode: rotateInviteCode (Épico 3, P1) — core enforces ADMIN-only.
+  rotateInviteCode: protectedProcedure
+    .input(z.object({ householdId: z.string() }))
+    .mutation(async ({ ctx, input }) => {
+      const result = await callService<{ household: Household }>(
+        env.CORE_SERVICE_URL,
+        `/households/${input.householdId}/rotate-invite-code`,
+        env.INTERNAL_SERVICE_SECRET,
+        { method: "POST", body: { actingUserId: ctx.user.id } },
+      );
+      return result.data.household;
+    }),
+
+  // household.members (Épico 3, P1).
+  members: protectedProcedure
+    .input(z.object({ householdId: z.string() }))
+    .query(async ({ input }) => {
+      const result = await callService<{ members: Member[] }>(
+        env.CORE_SERVICE_URL,
+        `/households/${input.householdId}/members`,
+        env.INTERNAL_SERVICE_SECRET,
+      );
+      return result.data.members;
+    }),
+
+  // household.members: updateRole (Épico 3, P1) — core enforces ADMIN-only.
+  updateMemberRole: protectedProcedure
+    .input(z.object({ householdId: z.string(), memberId: z.string(), role: memberRoleSchema }))
+    .mutation(async ({ ctx, input }) => {
+      const result = await callService<{ member: Member }>(
+        env.CORE_SERVICE_URL,
+        `/households/${input.householdId}/members/${input.memberId}`,
+        env.INTERNAL_SERVICE_SECRET,
         {
-          method: "POST",
-          body: { name: input.name, userId: ctx.user.id },
+          method: "PATCH",
+          body: { role: input.role, actingUserId: ctx.user.id },
         },
       );
-
-      return result.data.household;
+      return result.data.member;
     }),
 });
