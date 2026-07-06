@@ -5,7 +5,10 @@ import { defineConfig } from "vite";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
+const codegenStubPath = path.resolve(dirname, "src/web/codegenNativeComponentStub.ts");
+
 export default defineConfig({
+  server: { port: 5180, strictPort: true },
   plugins: [react({ include: /\.(js|jsx|ts|tsx)$/ })],
   resolve: {
     alias: [
@@ -15,7 +18,7 @@ export default defineConfig({
       // import it, so bundlers need something resolvable there.
       {
         find: "react-native/Libraries/Utilities/codegenNativeComponent",
-        replacement: path.resolve(dirname, "src/web/codegenNativeComponentStub.ts"),
+        replacement: codegenStubPath,
       },
       { find: "react-native", replacement: "react-native-web" },
     ],
@@ -23,5 +26,22 @@ export default defineConfig({
   },
   define: {
     global: "globalThis",
+  },
+  optimizeDeps: {
+    // This Vite build uses Rolldown, not esbuild, for dependency
+    // pre-bundling — that scanner has its own resolution pass that doesn't
+    // reliably honor the specific alias above ahead of the general
+    // react-native -> react-native-web one, and its cache doesn't always
+    // invalidate when only this config or the stub file changes — force a
+    // fresh optimize on every start and give it the same alias explicitly.
+    force: true,
+    rolldownOptions: {
+      resolve: {
+        alias: {
+          "react-native/Libraries/Utilities/codegenNativeComponent": codegenStubPath,
+          "react-native": "react-native-web",
+        },
+      },
+    },
   },
 });
