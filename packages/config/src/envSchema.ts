@@ -10,18 +10,21 @@ const gatewayEnvSchema = z.object({
   GOOGLE_CLIENT_SECRET: z.string().min(1),
   APPLE_CLIENT_ID: z.string().min(1),
   APPLE_CLIENT_SECRET: z.string().min(1),
+  INTERNAL_SERVICE_SECRET: z.string().min(1),
 });
 
 const coreEnvSchema = z.object({
   CORE_PORT: portSchema.default(4001),
   CORE_DATABASE_URL: z.string().url(),
   NATS_URL: z.string().min(1),
+  INTERNAL_SERVICE_SECRET: z.string().min(1),
 });
 
 const gamificationEnvSchema = z.object({
   GAMIFICATION_PORT: portSchema.default(4002),
   GAMIFICATION_DATABASE_URL: z.string().url(),
   NATS_URL: z.string().min(1),
+  INTERNAL_SERVICE_SECRET: z.string().min(1),
 });
 
 const notificationEnvSchema = z.object({
@@ -43,20 +46,19 @@ function loadEnv<TSchema extends EnvSchema>(schema: TSchema): z.infer<TSchema> {
       .map((issue) => `  - ${issue.path.join(".") || "(root)"}: ${issue.message}`)
       .join("\n");
 
-    console.error("\nInvalid environment variables:\n");
-    console.error(issues);
-    console.error("\nFix the environment configuration and restart.\n");
+    // biome-ignore lint/suspicious/noConsole: user-facing startup validation error (crash with a clear message), not debug logging
+    console.error(
+      `\nInvalid environment variables:\n\n${issues}\n\nFix the environment configuration and restart.\n`,
+    );
 
     process.exit(1);
   }
 
-  return result.data;
+  // TS can't narrow result.data against a generic bound to a union of
+  // concrete Zod schemas — safeParse resolves it structurally per-branch
+  // instead of algebraically against TSchema. Safe at runtime: result.data
+  // always matches whichever schema branch was actually passed in.
+  return result.data as z.infer<TSchema>;
 }
 
-export {
-  gatewayEnvSchema,
-  coreEnvSchema,
-  gamificationEnvSchema,
-  notificationEnvSchema,
-  loadEnv,
-};
+export { coreEnvSchema, gamificationEnvSchema, gatewayEnvSchema, loadEnv, notificationEnvSchema };

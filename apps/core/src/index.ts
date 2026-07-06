@@ -1,5 +1,6 @@
 import { coreEnvSchema, loadEnv } from "@myhome/config";
 import Fastify from "fastify";
+import { verifyInternalAuth } from "./plugins/verifyInternalAuth.js";
 
 const env = loadEnv(coreEnvSchema);
 
@@ -11,9 +12,9 @@ app.get("/healthz", async () => ({
   timestamp: new Date().toISOString(),
 }));
 
-app
-  .listen({ port: env.CORE_PORT, host: "0.0.0.0" })
-  .catch((error: unknown) => {
-    app.log.error(error);
-    process.exit(1);
-  });
+await verifyInternalAuth(app, env.INTERNAL_SERVICE_SECRET);
+
+app.listen({ port: env.CORE_PORT, host: "0.0.0.0" }).catch((error: unknown) => {
+  app.log.error(error);
+  process.exit(1);
+});
