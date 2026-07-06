@@ -9,3 +9,8 @@ export {
   type TaskCompletedEvent,
   taskCompletedSchema,
 } from "./schemas/taskCompleted.js";
+export {
+  TASK_EXPIRED_SUBJECT,
+  type TaskExpiredEvent,
+  taskExpiredSchema,
+} from "./schemas/taskExpired.js";

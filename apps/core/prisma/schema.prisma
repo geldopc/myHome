@@ -82,6 +82,9 @@ model Task {
   assigneeMember       Member?    @relation("TaskAssignee", fields: [assigneeMemberId], references: [id])
   completedByMemberId  String?
   completedByMember    Member?    @relation("TaskCompletedBy", fields: [completedByMemberId], references: [id])
+  // NULL means no deadline — the overdue cron (Épico 4, P1) never expires
+  // these. tasks.week (Épico 5) is expected to set this on creation.
+  dueAt                DateTime?
   startedAt            DateTime?
   finishedAt           DateTime?
   createdAt            DateTime   @default(now())
