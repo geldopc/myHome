@@ -1,0 +1,30 @@
+/**
+ * myHome mobile app — web preview variant
+ *
+ * react-native-safe-area-context's native SafeAreaProvider doesn't resolve
+ * cleanly under a Vite/react-native-web setup (its spec files reach for
+ * native codegen that has no web equivalent). Safe-area insets aren't a
+ * meaningful concept on web anyway, so this variant skips it entirely.
+ *
+ * @format
+ */
+
+import { NavigationContainer } from "@react-navigation/native";
+import { StatusBar, useColorScheme } from "react-native";
+
+import { RootNavigator } from "./src/navigation";
+
+function App() {
+  const isDarkMode = useColorScheme() === "dark";
+
+  return (
+    <>
+      <StatusBar barStyle={isDarkMode ? "light-content" : "dark-content"} />
+      <NavigationContainer>
+        <RootNavigator />
+      </NavigationContainer>
+    </>
+  );
+}
+
+export default App;

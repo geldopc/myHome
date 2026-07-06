@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>myHome — Web Preview</title>
+    <style>
+      html, body, #root {
+        height: 100%;
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      window.__capturedErrors = [];
+      const origError = console.error;
+      console.error = function (...args) {
+        window.__capturedErrors.push(
+          args.map((a) => (a && a.stack ? a.stack : String(a))).join(" | "),
+        );
+        origError.apply(console, args);
+      };
+      window.addEventListener("error", (e) => {
+        window.__capturedErrors.push("window.onerror: " + (e.error && e.error.stack ? e.error.stack : e.message));
+      });
+    </script>
+    <script type="module" src="/src/web/main.tsx"></script>
+  </body>
+</html>
