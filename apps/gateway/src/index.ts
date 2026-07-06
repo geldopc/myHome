@@ -1,6 +1,9 @@
 import { gatewayEnvSchema, loadEnv } from "@myhome/config";
+import { fastifyTRPCPlugin } from "@trpc/server/adapters/fastify";
 import Fastify from "fastify";
 import { auth } from "./lib/auth.js";
+import { createContext } from "./trpc/context.js";
+import { appRouter } from "./trpc/router.js";
 
 const env = loadEnv(gatewayEnvSchema);
 
@@ -47,6 +50,11 @@ app.route({
     const responseBody = await response.text();
     return reply.send(responseBody);
   },
+});
+
+app.register(fastifyTRPCPlugin, {
+  prefix: "/trpc",
+  trpcOptions: { router: appRouter, createContext },
 });
 
 app.listen({ port: env.GATEWAY_PORT, host: "0.0.0.0" }).catch((error: unknown) => {
