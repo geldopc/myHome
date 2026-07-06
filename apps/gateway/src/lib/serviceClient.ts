@@ -63,7 +63,11 @@ async function callService<TResponse = unknown>(
       const response = await fetch(url, {
         method,
         headers: {
-          "Content-Type": "application/json",
+          // Only set Content-Type when there's an actual body — Fastify's
+          // JSON body parser rejects an empty body if this header is
+          // present (FST_ERR_CTP_EMPTY_JSON_BODY), which broke bodyless
+          // calls like DELETE.
+          ...(body === "" ? {} : { "Content-Type": "application/json" }),
           [INTERNAL_SIGNATURE_HEADER]: signature,
           [INTERNAL_TIMESTAMP_HEADER]: timestamp,
           ...options.headers,

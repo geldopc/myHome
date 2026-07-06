@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto";
 import { coreEnvSchema, loadEnv } from "@myhome/config";
 import { MEMBER_JOINED_SUBJECT, memberJoinedSchema, publishEvent } from "@myhome/events";
 import type { FastifyInstance } from "fastify";
-import { ForbiddenError, requireRole } from "../lib/authorize.js";
+import { handleForbidden, requireRole } from "../lib/authorize.js";
 import { prisma } from "../lib/prisma.js";
 
 const env = loadEnv(coreEnvSchema);
@@ -17,16 +17,6 @@ function generateInviteCode(): string {
     code += alphabet[byte % alphabet.length];
   }
   return code;
-}
-
-function handleForbidden(
-  error: unknown,
-  reply: { status: (code: number) => { send: (body: unknown) => unknown } },
-) {
-  if (error instanceof ForbiddenError) {
-    return reply.status(403).send({ error: error.message });
-  }
-  throw error;
 }
 
 type CreateHouseholdBody = { name: string; userId: string };

@@ -4,6 +4,7 @@ import { startExpiredTasksCron } from "./lib/expiredTasksCron.js";
 import { verifyInternalAuth } from "./plugins/verifyInternalAuth.js";
 import { householdsRoutes } from "./routes/households.js";
 import { tasksRoutes } from "./routes/tasks.js";
+import { taskTemplatesRoutes } from "./routes/taskTemplates.js";
 
 const env = loadEnv(coreEnvSchema);
 
@@ -17,6 +18,7 @@ app.get("/healthz", async () => ({
 
 await verifyInternalAuth(app, env.INTERNAL_SERVICE_SECRET);
 await app.register(householdsRoutes);
+await app.register(taskTemplatesRoutes);
 await app.register(tasksRoutes);
 
 startExpiredTasksCron(app.log);

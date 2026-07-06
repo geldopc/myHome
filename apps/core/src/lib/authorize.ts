@@ -30,3 +30,13 @@ export async function requireRole(
     );
   }
 }
+
+export function handleForbidden(
+  error: unknown,
+  reply: { status: (code: number) => { send: (body: unknown) => unknown } },
+): unknown {
+  if (error instanceof ForbiddenError) {
+    return reply.status(403).send({ error: error.message });
+  }
+  throw error;
+}

@@ -1,5 +1,6 @@
 import { householdRouter } from "./household.js";
 import { taskRouter } from "./task.js";
+import { taskTemplateRouter } from "./taskTemplate.js";
 import { publicProcedure, router } from "./trpc.js";
 
 export const appRouter = router({
@@ -10,6 +11,7 @@ export const appRouter = router({
   })),
   household: householdRouter,
   task: taskRouter,
+  taskTemplate: taskTemplateRouter,
 });
 
 export type AppRouter = typeof appRouter;
