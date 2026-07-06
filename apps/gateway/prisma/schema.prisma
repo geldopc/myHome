@@ -1,0 +1,80 @@
+generator client {
+  provider = "prisma-client-js"
+  // Distinct output per app — the npm workspace hoists a single shared
+  // node_modules/@prisma/client by default, which would silently clobber
+  // apps/core's generated client (different models) if both used it.
+  output = "../generated/prisma"
+}
+
+// Connection URL is supplied via prisma.config.ts (Prisma 7 no longer
+// supports `url` directly in the datasource block) — see ../prisma.config.ts,
+// which reads GATEWAY_DATABASE_URL. This is the "myhome_auth" database,
+// separate from apps/core's database — better-auth's schema only, no
+// household/member linkage (that lives in apps/core, cross-database, no FK).
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id            String    @id
+  name          String
+  email         String    @unique
+  emailVerified Boolean   @default(false)
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  sessions Session[]
+  accounts Account[]
+
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  ipAddress String?
+  userAgent String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}
