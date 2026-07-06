@@ -59,8 +59,10 @@ model Member {
 
 model TaskTemplate {
   id            String   @id @default(cuid())
-  householdId   String
-  household     Household @relation(fields: [householdId], references: [id])
+  // Nullable: NULL means a global, pre-seeded template available to every
+  // household (Épico 4, P1) rather than one created by tasks.templates.*.
+  householdId   String?
+  household     Household? @relation(fields: [householdId], references: [id])
   name          String   @db.VarChar(120)
   defaultPoints Int
   createdAt     DateTime @default(now())
