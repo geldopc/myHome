@@ -1,11 +1,28 @@
 import type { CreateFastifyContextOptions } from "@trpc/server/adapters/fastify";
+import { auth } from "../lib/auth.js";
 
-// Minimal context for now — no authenticated user/member yet. That's the
-// "Middleware de sessão: contexto tRPC com user + member" backlog item,
-// which will extend this to resolve the better-auth session and attach
-// { user, member } here.
-export function createContext({ req, res }: CreateFastifyContextOptions) {
-  return { req, res };
+function toWebHeaders(nodeHeaders: CreateFastifyContextOptions["req"]["headers"]): Headers {
+  const headers = new Headers();
+  for (const [key, value] of Object.entries(nodeHeaders)) {
+    if (value === undefined) continue;
+    if (Array.isArray(value)) {
+      for (const item of value) headers.append(key, item);
+    } else {
+      headers.append(key, value);
+    }
+  }
+  return headers;
+}
+
+export async function createContext({ req, res }: CreateFastifyContextOptions) {
+  const sessionResult = await auth.api.getSession({ headers: toWebHeaders(req.headers) });
+
+  return {
+    req,
+    res,
+    user: sessionResult?.user ?? null,
+    session: sessionResult?.session ?? null,
+  };
 }
 
 export type Context = Awaited<ReturnType<typeof createContext>>;

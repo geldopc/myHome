@@ -73,6 +73,8 @@ services:
       GATEWAY_PORT: 4000
       GATEWAY_DATABASE_URL: postgres://postgres:postgres@postgres-auth:5432/myhome_auth
       NATS_URL: nats://nats:4222
+      INTERNAL_SERVICE_SECRET: ${INTERNAL_SERVICE_SECRET}
+      CORE_SERVICE_URL: http://core:4001
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET}
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID}
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET}
@@ -99,6 +101,7 @@ services:
       CORE_PORT: 4001
       CORE_DATABASE_URL: postgres://postgres:postgres@postgres-core:5432/myhome_core
       NATS_URL: nats://nats:4222
+      INTERNAL_SERVICE_SECRET: ${INTERNAL_SERVICE_SECRET}
     ports:
       - "4001:4001"
     volumes:
@@ -120,6 +123,7 @@ services:
       GAMIFICATION_PORT: 4002
       GAMIFICATION_DATABASE_URL: postgres://postgres:postgres@postgres-gamification:5432/myhome_gamification
       NATS_URL: nats://nats:4222
+      INTERNAL_SERVICE_SECRET: ${INTERNAL_SERVICE_SECRET}
     ports:
       - "4002:4002"
     volumes:

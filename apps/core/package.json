@@ -15,8 +15,10 @@
   },
   "dependencies": {
     "@myhome/config": "0.0.1",
+    "@prisma/adapter-pg": "7.8.0",
     "@prisma/client": "7.8.0",
-    "fastify": "5.10.0"
+    "fastify": "5.10.0",
+    "pg": "8.22.0"
   },
   "devDependencies": {
     "prisma": "7.8.0",
