@@ -11,19 +11,19 @@
 
 import { NavigationContainer } from "@react-navigation/native";
 import { StatusBar, useColorScheme } from "react-native";
-
+import { TRPCProvider } from "./src/lib/TRPCProvider";
 import { RootNavigator } from "./src/navigation";
 
 function App() {
   const isDarkMode = useColorScheme() === "dark";
 
   return (
-    <>
+    <TRPCProvider>
       <StatusBar barStyle={isDarkMode ? "light-content" : "dark-content"} />
       <NavigationContainer>
         <RootNavigator />
       </NavigationContainer>
-    </>
+    </TRPCProvider>
   );
 }
 

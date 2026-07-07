@@ -2,7 +2,15 @@
   "extends": "../config/tsconfig.base.json",
   "compilerOptions": {
     "outDir": "dist",
-    "rootDir": "src"
+    "rootDir": "src",
+    "jsx": "react-native",
+    "lib": ["ES2022"],
+    "noEmit": true,
+    // Overrides the base config's NodeNext resolution — this package is
+    // consumed by Metro/Vite (React Native/web bundlers), which resolve
+    // extensionless relative imports fine and don't follow Node ESM rules.
+    "module": "ESNext",
+    "moduleResolution": "bundler"
   },
   "include": ["src"]
 }
