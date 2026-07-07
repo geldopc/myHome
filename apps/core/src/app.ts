@@ -2,6 +2,7 @@ import { coreEnvSchema, loadEnv } from "@myhome/config";
 import Fastify, { type FastifyInstance } from "fastify";
 import { verifyInternalAuth } from "./plugins/verifyInternalAuth.js";
 import { householdsRoutes } from "./routes/households.js";
+import { taskDistributionRoutes } from "./routes/taskDistribution.js";
 import { tasksRoutes } from "./routes/tasks.js";
 import { taskTemplatesRoutes } from "./routes/taskTemplates.js";
 
@@ -23,6 +24,7 @@ export async function buildApp(): Promise<FastifyInstance> {
   await app.register(householdsRoutes);
   await app.register(taskTemplatesRoutes);
   await app.register(tasksRoutes);
+  await app.register(taskDistributionRoutes);
 
   return app;
 }
