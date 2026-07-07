@@ -8,6 +8,7 @@ const GAMIFICATION_DIR = path.dirname(fileURLToPath(import.meta.url));
 
 let postgresContainer: StartedPostgreSqlContainer;
 let creditTaskCompleted: typeof import("../src/lib/ledger.js").creditTaskCompleted;
+let debitTaskExpired: typeof import("../src/lib/ledger.js").debitTaskExpired;
 let getMemberBalance: typeof import("../src/lib/ledger.js").getMemberBalance;
 let prisma: typeof import("../src/lib/prisma.js").prisma;
 
@@ -32,6 +33,7 @@ beforeAll(async () => {
 
   const ledger = await import("../src/lib/ledger.js");
   creditTaskCompleted = ledger.creditTaskCompleted;
+  debitTaskExpired = ledger.debitTaskExpired;
   getMemberBalance = ledger.getMemberBalance;
   prisma = (await import("../src/lib/prisma.js")).prisma;
 }, 120_000);
@@ -68,6 +70,47 @@ describe("creditTaskCompleted", () => {
     expect(first.credited).toBe(true);
     expect(second.credited).toBe(false);
     expect(await getMemberBalance("member-2")).toBe(15);
+  });
+});
+
+describe("debitTaskExpired", () => {
+  it("debits the assignee's balance by the task's pointValue", async () => {
+    const result = await debitTaskExpired({
+      taskId: "task-4",
+      householdId: "house-3",
+      assigneeMemberId: "member-4",
+      pointValue: 12,
+    });
+
+    expect(result.debited).toBe(true);
+    expect(await getMemberBalance("member-4")).toBe(-12);
+  });
+
+  it("is idempotent for a duplicate (redelivered) event", async () => {
+    const event = {
+      taskId: "task-5",
+      householdId: "house-3",
+      assigneeMemberId: "member-5",
+      pointValue: 8,
+    };
+
+    const first = await debitTaskExpired(event);
+    const second = await debitTaskExpired(event);
+
+    expect(first.debited).toBe(true);
+    expect(second.debited).toBe(false);
+    expect(await getMemberBalance("member-5")).toBe(-8);
+  });
+
+  it("is a no-op when the task has no assignee", async () => {
+    const result = await debitTaskExpired({
+      taskId: "task-6",
+      householdId: "house-3",
+      assigneeMemberId: null,
+      pointValue: 10,
+    });
+
+    expect(result.debited).toBe(false);
   });
 });
 

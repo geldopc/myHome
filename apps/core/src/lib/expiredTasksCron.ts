@@ -24,6 +24,8 @@ async function expireOverdueTasks(logger: FastifyBaseLogger): Promise<void> {
     await publishEvent(env.NATS_URL, TASK_EXPIRED_SUBJECT, taskExpiredSchema, {
       taskId: updated.id,
       householdId: updated.householdId,
+      assigneeMemberId: updated.assigneeMemberId,
+      pointValue: updated.pointValue,
       dueAt: (updated.dueAt ?? new Date()).toISOString(),
     });
   }
