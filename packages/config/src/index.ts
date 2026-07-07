@@ -14,3 +14,6 @@ export {
   signInternalRequest,
   verifyInternalSignature,
 } from "./internalAuth.js";
+
+export type { CallServiceOptions, HttpMethod, ServiceCallResult } from "./serviceClient.js";
+export { callService, ServiceCallError } from "./serviceClient.js";

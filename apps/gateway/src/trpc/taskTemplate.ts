@@ -1,6 +1,5 @@
-import { gatewayEnvSchema, loadEnv } from "@myhome/config";
+import { callService, gatewayEnvSchema, loadEnv } from "@myhome/config";
 import { z } from "zod";
-import { callService } from "../lib/serviceClient.js";
 import { protectedProcedure, router } from "./trpc.js";
 
 const env = loadEnv(gatewayEnvSchema);

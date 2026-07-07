@@ -2,7 +2,7 @@ import {
   INTERNAL_SIGNATURE_HEADER,
   INTERNAL_TIMESTAMP_HEADER,
   signInternalRequest,
-} from "@myhome/config";
+} from "./internalAuth.js";
 
 const MAX_ATTEMPTS = 3;
 const BASE_BACKOFF_MS = 200;
@@ -38,6 +38,9 @@ function isRetryableStatus(status: number): boolean {
   return status >= 500 && status <= 599;
 }
 
+// Shared by any service that calls another service internally (gateway ->
+// core, gamification -> core, ...) — HMAC-signs each request per ADR-003
+// and retries 5xx responses with exponential backoff.
 async function callService<TResponse = unknown>(
   serviceBaseUrl: string,
   path: string,

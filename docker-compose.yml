@@ -75,6 +75,7 @@ services:
       NATS_URL: nats://nats:4222
       INTERNAL_SERVICE_SECRET: ${INTERNAL_SERVICE_SECRET}
       CORE_SERVICE_URL: http://core:4001
+      GAMIFICATION_SERVICE_URL: http://gamification:4002
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET}
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID}
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET}
@@ -124,6 +125,7 @@ services:
       GAMIFICATION_DATABASE_URL: postgres://postgres:postgres@postgres-gamification:5432/myhome_gamification
       NATS_URL: nats://nats:4222
       INTERNAL_SERVICE_SECRET: ${INTERNAL_SERVICE_SECRET}
+      CORE_SERVICE_URL: http://core:4001
     ports:
       - "4002:4002"
     volumes:

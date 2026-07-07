@@ -5,6 +5,11 @@ export {
   memberJoinedSchema,
 } from "./schemas/memberJoined.js";
 export {
+  PENALTY_APPLIED_SUBJECT,
+  type PenaltyAppliedEvent,
+  penaltyAppliedSchema,
+} from "./schemas/penaltyApplied.js";
+export {
   TASK_COMPLETED_SUBJECT,
   type TaskCompletedEvent,
   taskCompletedSchema,

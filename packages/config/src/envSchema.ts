@@ -12,6 +12,7 @@ const gatewayEnvSchema = z.object({
   APPLE_CLIENT_SECRET: z.string().min(1),
   INTERNAL_SERVICE_SECRET: z.string().min(1),
   CORE_SERVICE_URL: z.string().url(),
+  GAMIFICATION_SERVICE_URL: z.string().url(),
 });
 
 const coreEnvSchema = z.object({
@@ -26,6 +27,7 @@ const gamificationEnvSchema = z.object({
   GAMIFICATION_DATABASE_URL: z.string().url(),
   NATS_URL: z.string().min(1),
   INTERNAL_SERVICE_SECRET: z.string().min(1),
+  CORE_SERVICE_URL: z.string().url(),
 });
 
 const notificationEnvSchema = z.object({
