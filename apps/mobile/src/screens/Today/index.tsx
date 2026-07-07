@@ -1,6 +1,7 @@
 import { Badge, Button, Card, EmptyState, ErrorState, ListItem, spacing } from "@myhome/ui";
 import { FlatList, StyleSheet, View } from "react-native";
 import { trpc } from "../../lib/trpc";
+import { mondayOfCurrentWeek } from "../../lib/week";
 
 export type TodayTask = {
   id: string;
@@ -121,16 +122,6 @@ export function TodayScreen({ householdId }: { householdId: string }) {
       onAdvanceStatus={(taskId, status) => setStatus.mutate({ taskId, status })}
     />
   );
-}
-
-function mondayOfCurrentWeek(): string {
-  const now = new Date();
-  const day = now.getUTCDay();
-  const diffToMonday = day === 0 ? -6 : 1 - day;
-  const monday = new Date(
-    Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + diffToMonday),
-  );
-  return monday.toISOString().slice(0, 10);
 }
 
 const styles = StyleSheet.create({

@@ -1,7 +1,9 @@
 import { Avatar, Badge, Card, colors, EmptyState, ErrorState, ListItem, spacing } from "@myhome/ui";
 import { useState } from "react";
 import { FlatList, StyleSheet, Text, View } from "react-native";
+import { shortMemberLabel } from "../../lib/memberLabel";
 import { trpc } from "../../lib/trpc";
+import { mondayOfCurrentWeek } from "../../lib/week";
 
 const REASON_LABEL: Record<string, string> = {
   TASK_COMPLETED: "Tarefa concluída",
@@ -9,26 +11,9 @@ const REASON_LABEL: Record<string, string> = {
   MANUAL_ADJUSTMENT: "Ajuste manual",
 };
 
-// No cross-service name lookup wired yet (gamification only knows
-// memberIds, not display names — resolving those needs a call back to
-// core, out of scope here) — this is a readable stand-in, not a real name.
-function shortMemberLabel(memberId: string): string {
-  return `Membro ${memberId.slice(-4).toUpperCase()}`;
-}
-
 function currentMonth(): string {
   const now = new Date();
   return `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, "0")}`;
-}
-
-function mondayOfCurrentWeek(): string {
-  const now = new Date();
-  const day = now.getUTCDay();
-  const diffToMonday = day === 0 ? -6 : 1 - day;
-  const monday = new Date(
-    Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + diffToMonday),
-  );
-  return monday.toISOString().slice(0, 10);
 }
 
 function WeeklyGoalBar({ percent }: { percent: number }) {

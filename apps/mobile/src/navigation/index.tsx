@@ -8,9 +8,11 @@ import { TaskCreate } from "../screens/TaskCreate";
 import { TaskDetail } from "../screens/TaskDetail";
 import { TaskList } from "../screens/TaskList";
 import { TodayScreen } from "../screens/Today";
+import { WeekScreen } from "../screens/Week";
 
 export type RootStackParamList = {
   Today: undefined;
+  Week: undefined;
   Ranking: undefined;
   Cashbox: undefined;
   TaskList: undefined;
@@ -30,6 +32,10 @@ function Today() {
   return <TodayScreen householdId={PLACEHOLDER_HOUSEHOLD_ID} />;
 }
 
+function Week() {
+  return <WeekScreen householdId={PLACEHOLDER_HOUSEHOLD_ID} />;
+}
+
 function Ranking() {
   return <RankingScreen householdId={PLACEHOLDER_HOUSEHOLD_ID} />;
 }
@@ -42,6 +48,7 @@ export function RootNavigator() {
   return (
     <Stack.Navigator initialRouteName="Today">
       <Stack.Screen name="Today" component={Today} />
+      <Stack.Screen name="Week" component={Week} />
       <Stack.Screen name="Ranking" component={Ranking} />
       <Stack.Screen name="Cashbox" component={Cashbox} />
       <Stack.Screen name="TaskList" component={TaskList} />

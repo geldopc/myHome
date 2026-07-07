@@ -14,7 +14,10 @@ import { ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { trpc } from "../../lib/trpc";
 
 function formatCents(cents: number): string {
-  return (cents / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  return (cents / 100).toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+  });
 }
 
 // Tela Caixa: saldo, contribuições, confirmações, prêmio (Épico 8, P1).
@@ -169,7 +172,12 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   list: { padding: spacing.md, gap: spacing.sm },
   balanceLabel: { fontSize: 12, color: colors.gray600 },
-  balanceValue: { fontSize: 28, fontWeight: "700", color: colors.black, marginTop: 4 },
+  balanceValue: {
+    fontSize: 28,
+    fontWeight: "700",
+    color: colors.black,
+    marginTop: 4,
+  },
   meta: { marginTop: spacing.xs, fontSize: 12, color: colors.gray600 },
   sectionTitle: {
     fontSize: 14,
