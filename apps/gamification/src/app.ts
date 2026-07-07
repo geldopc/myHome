@@ -2,6 +2,7 @@ import { gamificationEnvSchema, loadEnv } from "@myhome/config";
 import Fastify, { type FastifyInstance } from "fastify";
 import { verifyInternalAuth } from "./plugins/verifyInternalAuth.js";
 import { pointsRoutes } from "./routes/points.js";
+import { weeklyGoalRoutes } from "./routes/weeklyGoal.js";
 
 // Split from index.ts so integration tests can build the app (health check
 // + internal-auth hook + routes) without also starting the HTTP listener or
@@ -19,6 +20,7 @@ export async function buildApp(): Promise<FastifyInstance> {
 
   await verifyInternalAuth(app, env.INTERNAL_SERVICE_SECRET);
   await app.register(pointsRoutes);
+  await app.register(weeklyGoalRoutes);
 
   return app;
 }

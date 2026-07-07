@@ -71,4 +71,21 @@ export const pointsRouter = router({
       );
       return result.data.entries;
     }),
+
+  // Meta coletiva do time: % de conclusão semanal da casa (Épico 6, P1).
+  weeklyGoal: protectedProcedure
+    .input(z.object({ householdId: z.string(), weekStart: z.string() }))
+    .query(async ({ input }) => {
+      const result = await callService<{
+        weekStart: string;
+        totalTasks: number;
+        completedTasks: number;
+        percentComplete: number;
+      }>(
+        env.GAMIFICATION_SERVICE_URL,
+        `/households/${input.householdId}/weekly-goal?weekStart=${encodeURIComponent(input.weekStart)}`,
+        env.INTERNAL_SERVICE_SECRET,
+      );
+      return result.data;
+    }),
 });
