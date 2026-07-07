@@ -1,18 +1,12 @@
 import { gamificationEnvSchema, loadEnv } from "@myhome/config";
-import Fastify from "fastify";
-import { verifyInternalAuth } from "./plugins/verifyInternalAuth.js";
+import { buildApp } from "./app.js";
+import { startTaskCompletedConsumer } from "./consumers/taskCompleted.js";
 
 const env = loadEnv(gamificationEnvSchema);
 
-const app = Fastify({ logger: true });
+const app = await buildApp();
 
-app.get("/healthz", async () => ({
-  status: "ok",
-  service: "gamification",
-  timestamp: new Date().toISOString(),
-}));
-
-await verifyInternalAuth(app, env.INTERNAL_SERVICE_SECRET);
+await startTaskCompletedConsumer(env.NATS_URL, app.log);
 
 app.listen({ port: env.GAMIFICATION_PORT, host: "0.0.0.0" }).catch((error: unknown) => {
   app.log.error(error);

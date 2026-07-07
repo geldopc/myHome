@@ -1,13 +1,8 @@
-import { connect, JSONCodec, type NatsConnection } from "nats";
+import { JSONCodec } from "nats";
 import type { ZodType } from "zod";
+import { getNatsConnection } from "./client.js";
 
-let connectionPromise: Promise<NatsConnection> | null = null;
 const jsonCodec = JSONCodec();
-
-function getConnection(natsUrl: string): Promise<NatsConnection> {
-  connectionPromise ??= connect({ servers: natsUrl });
-  return connectionPromise;
-}
 
 // Every publish validates against its schema before sending — a service
 // must never publish a payload packages/events doesn't recognize as valid
@@ -19,6 +14,6 @@ export async function publishEvent<TPayload>(
   payload: TPayload,
 ): Promise<void> {
   const validated = schema.parse(payload);
-  const nc = await getConnection(natsUrl);
+  const nc = await getNatsConnection(natsUrl);
   nc.publish(subject, jsonCodec.encode(validated));
 }

@@ -1,0 +1,22 @@
+import { gamificationEnvSchema, loadEnv } from "@myhome/config";
+import Fastify, { type FastifyInstance } from "fastify";
+import { verifyInternalAuth } from "./plugins/verifyInternalAuth.js";
+
+// Split from index.ts so integration tests can build the app (health check
+// + internal-auth hook) without also starting the HTTP listener or the
+// NATS consumers.
+export async function buildApp(): Promise<FastifyInstance> {
+  const env = loadEnv(gamificationEnvSchema);
+
+  const app = Fastify({ logger: true });
+
+  app.get("/healthz", async () => ({
+    status: "ok",
+    service: "gamification",
+    timestamp: new Date().toISOString(),
+  }));
+
+  await verifyInternalAuth(app, env.INTERNAL_SERVICE_SECRET);
+
+  return app;
+}

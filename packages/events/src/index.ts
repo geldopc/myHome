@@ -14,3 +14,4 @@ export {
   type TaskExpiredEvent,
   taskExpiredSchema,
 } from "./schemas/taskExpired.js";
+export { subscribeEvent } from "./subscriber.js";
