@@ -36,6 +36,8 @@ export type { PointsBadgeProps } from "./PointsBadge";
 export { PointsBadge } from "./PointsBadge";
 export type { PointsValueInputProps } from "./PointsValueInput";
 export { PointsValueInput } from "./PointsValueInput";
+export type { ProgressBarProps } from "./ProgressBar";
+export { ProgressBar } from "./ProgressBar";
 export type { RetryButtonProps } from "./RetryButton";
 export { RetryButton } from "./RetryButton";
 export type { SaveTaskButtonProps } from "./SaveTaskButton";
