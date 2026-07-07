@@ -90,8 +90,14 @@ export function RankingScreen({ householdId }: { householdId: string }) {
   const weekStart = mondayOfCurrentWeek();
   const [expandedMemberId, setExpandedMemberId] = useState<string | null>(null);
 
-  const leaderboardQuery = trpc.points.leaderboard.useQuery({ householdId, month });
-  const weeklyGoalQuery = trpc.points.weeklyGoal.useQuery({ householdId, weekStart });
+  const leaderboardQuery = trpc.points.leaderboard.useQuery({
+    householdId,
+    month,
+  });
+  const weeklyGoalQuery = trpc.points.weeklyGoal.useQuery({
+    householdId,
+    weekStart,
+  });
 
   if (leaderboardQuery.isPending || weeklyGoalQuery.isPending) {
     return <EmptyState title="Carregando..." />;

@@ -29,14 +29,21 @@ type DraftAssignment = {
   memberId: string;
 };
 
-type EligibleMember = { id: string; role: "ADMIN" | "MEMBER" | "TREASURER" | "VIEWER" };
+type EligibleMember = {
+  id: string;
+  role: "ADMIN" | "MEMBER" | "TREASURER" | "VIEWER";
+};
 
 function formatWeekRange(weekStart: string): string {
   const start = new Date(`${weekStart}T00:00:00Z`);
   const end = new Date(start);
   end.setUTCDate(end.getUTCDate() + 6);
   const fmt = (date: Date) =>
-    date.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", timeZone: "UTC" });
+    date.toLocaleDateString("pt-BR", {
+      day: "2-digit",
+      month: "2-digit",
+      timeZone: "UTC",
+    });
   return `${fmt(start)} – ${fmt(end)}`;
 }
 
@@ -240,7 +247,12 @@ const styles = StyleSheet.create({
   list: { padding: spacing.md, gap: spacing.sm },
   weekRange: { fontSize: 16, fontWeight: "700", color: colors.black },
   grid: { gap: spacing.sm },
-  memberTitle: { fontSize: 14, fontWeight: "700", color: colors.black, marginBottom: spacing.xs },
+  memberTitle: {
+    fontSize: 14,
+    fontWeight: "700",
+    color: colors.black,
+    marginBottom: spacing.xs,
+  },
   sectionTitle: { fontSize: 14, fontWeight: "700", color: colors.black },
   actionRow: {
     marginTop: spacing.sm,
@@ -254,9 +266,18 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: colors.gray100,
   },
-  draftRowHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
+  draftRowHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
   draftTaskTitle: { fontSize: 14, fontWeight: "600", color: colors.black },
   draftMeta: { fontSize: 12, color: colors.gray600, marginTop: 2 },
-  chipRow: { flexDirection: "row", flexWrap: "wrap", gap: spacing.xs, marginTop: spacing.xs },
+  chipRow: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: spacing.xs,
+    marginTop: spacing.xs,
+  },
   errorText: { marginTop: spacing.xs, fontSize: 12, color: colors.black },
 });
