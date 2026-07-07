@@ -10,6 +10,8 @@ export type { ButtonProps, ButtonVariant } from "./Button";
 export { Button } from "./Button";
 export type { CancelButtonProps } from "./CancelButton";
 export { CancelButton } from "./CancelButton";
+export type { CardProps } from "./Card";
+export { Card } from "./Card";
 export type { CloseButtonProps } from "./CloseButton";
 export { CloseButton } from "./CloseButton";
 export type { ConfirmButtonProps } from "./ConfirmButton";

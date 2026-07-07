@@ -9,6 +9,12 @@
         height: 100%;
         margin: 0;
       }
+      /* react-native-web's flex:1 chain (e.g. FlatList filling its screen)
+         needs #root itself to be a flex container, or flex-grow has no
+         effect since there's no flex layout context to grow within. */
+      #root {
+        display: flex;
+      }
     </style>
   </head>
   <body>
