@@ -12,7 +12,8 @@
     "prisma:generate": "prisma generate",
     "prisma:validate": "prisma validate",
     "prisma:migrate:dev": "prisma migrate dev",
-    "prisma:seed": "tsx prisma/seed.ts"
+    "prisma:seed": "tsx prisma/seed.ts",
+    "test": "vitest run"
   },
   "dependencies": {
     "@myhome/config": "0.0.1",
@@ -23,7 +24,10 @@
     "pg": "8.22.0"
   },
   "devDependencies": {
+    "@testcontainers/postgresql": "12.0.4",
     "prisma": "7.8.0",
-    "tsx": "4.23.0"
+    "testcontainers": "12.0.4",
+    "tsx": "4.23.0",
+    "vitest": "4.1.10"
   }
 }
