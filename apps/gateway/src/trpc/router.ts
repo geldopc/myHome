@@ -1,3 +1,4 @@
+import { awardsRouter, cashboxRouter } from "./cashbox.js";
 import { householdRouter } from "./household.js";
 import { pointsRouter } from "./points.js";
 import { taskRouter } from "./task.js";
@@ -14,6 +15,8 @@ export const appRouter = router({
   task: taskRouter,
   taskTemplate: taskTemplateRouter,
   points: pointsRouter,
+  cashbox: cashboxRouter,
+  awards: awardsRouter,
 });
 
 export type AppRouter = typeof appRouter;

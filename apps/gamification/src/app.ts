@@ -1,6 +1,7 @@
 import { gamificationEnvSchema, loadEnv } from "@myhome/config";
 import Fastify, { type FastifyInstance } from "fastify";
 import { verifyInternalAuth } from "./plugins/verifyInternalAuth.js";
+import { cashboxRoutes } from "./routes/cashbox.js";
 import { pointsRoutes } from "./routes/points.js";
 import { weeklyGoalRoutes } from "./routes/weeklyGoal.js";
 
@@ -21,6 +22,7 @@ export async function buildApp(): Promise<FastifyInstance> {
   await verifyInternalAuth(app, env.INTERNAL_SERVICE_SECRET);
   await app.register(pointsRoutes);
   await app.register(weeklyGoalRoutes);
+  await app.register(cashboxRoutes);
 
   return app;
 }

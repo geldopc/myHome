@@ -44,43 +44,54 @@ model PointLedger {
   @@map("point_ledger")
 }
 
-// One collective cash box per household (Épico 7 builds the endpoints on
-// top of this schema — this task only creates the tables).
+// One collective cash box per household. treasurerId references the core
+// Member who owns confirmEntry rights (core is the source of truth for the
+// role itself — this just records who was designated at creation time).
 model Cashbox {
-  id          String   @id @default(cuid())
-  householdId String   @unique
-  balance     Int      @default(0)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id           String   @id @default(cuid())
+  householdId  String   @unique
+  treasurerId  String
+  monthlyGoal  Int?
+  balance      Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
 
   entries CashboxEntry[]
 
   @@map("cashboxes")
 }
 
+// An entry only affects Cashbox.balance once confirmed — addEntry creates
+// it pending (confirmed=false); confirmEntry (TREASURER-only) is what
+// actually moves the balance.
 model CashboxEntry {
-  id                String           @id @default(cuid())
-  cashboxId         String
-  cashbox           Cashbox          @relation(fields: [cashboxId], references: [id])
-  type              CashboxEntryType
-  amount            Int
-  note              String?          @db.VarChar(280)
-  createdByMemberId String
-  createdAt         DateTime         @default(now())
+  id                  String           @id @default(cuid())
+  cashboxId           String
+  cashbox             Cashbox          @relation(fields: [cashboxId], references: [id])
+  type                CashboxEntryType
+  amount              Int
+  note                String?          @db.VarChar(280)
+  createdByMemberId   String
+  confirmed           Boolean          @default(false)
+  confirmedByMemberId String?
+  confirmedAt         DateTime?
+  createdAt           DateTime         @default(now())
 
   @@index([cashboxId])
   @@map("cashbox_entries")
 }
 
-// Recorded by the month-end cron (Épico 6, P1 — not this task) once per
-// household per calendar month.
+// Recorded by the month-end cron (Épico 6) once per household per calendar
+// month. paidAt (Épico 7) is set when the prize/reward is actually handed
+// over — null until awards.markPaid is called.
 model MonthlyAward {
-  id             String   @id @default(cuid())
+  id             String    @id @default(cuid())
   householdId    String
-  month          String   @db.VarChar(7)
+  month          String    @db.VarChar(7)
   winnerMemberId String
   totalPoints    Int
-  createdAt      DateTime @default(now())
+  paidAt         DateTime?
+  createdAt      DateTime  @default(now())
 
   @@unique([householdId, month])
   @@index([householdId])
