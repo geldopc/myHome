@@ -5,6 +5,11 @@ export {
   memberJoinedSchema,
 } from "./schemas/memberJoined.js";
 export {
+  MONTH_CLOSED_SUBJECT,
+  type MonthClosedEvent,
+  monthClosedSchema,
+} from "./schemas/monthClosed.js";
+export {
   PENALTY_APPLIED_SUBJECT,
   type PenaltyAppliedEvent,
   penaltyAppliedSchema,

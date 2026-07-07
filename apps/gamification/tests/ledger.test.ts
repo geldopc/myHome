@@ -15,8 +15,8 @@ let prisma: typeof import("../src/lib/prisma.js").prisma;
 // Unit tests: saldo, idempotência (evento duplicado) (Épico 6, P0). Real
 // Postgres via Testcontainers so the @@unique([reason, sourceEventId])
 // constraint that idempotency actually depends on is exercised for real,
-// not assumed. "Fechamento de mês" isn't tested here — the month-end cron
-// (Épico 6, P1) doesn't exist yet, so there's nothing to test.
+// not assumed. "Fechamento de mês" is tested separately in
+// monthEndCron.test.ts, once that feature existed to test.
 beforeAll(async () => {
   postgresContainer = await new PostgreSqlContainer("postgres:16-alpine").start();
 
@@ -24,6 +24,7 @@ beforeAll(async () => {
   process.env.GAMIFICATION_PORT = "4099";
   process.env.NATS_URL = "nats://localhost:4222";
   process.env.INTERNAL_SERVICE_SECRET = "test-internal-secret-for-integration-tests";
+  process.env.CORE_SERVICE_URL = "http://localhost:4001";
 
   execSync("npx prisma db push --accept-data-loss", {
     cwd: GAMIFICATION_DIR,
