@@ -44,4 +44,31 @@ export const pointsRouter = router({
       );
       return result.data.entry;
     }),
+
+  // points.leaderboard(month) (Épico 6, P1).
+  leaderboard: protectedProcedure
+    .input(z.object({ householdId: z.string(), month: z.string() }))
+    .query(async ({ input }) => {
+      const result = await callService<{
+        month: string;
+        leaderboard: Array<{ memberId: string; totalPoints: number }>;
+      }>(
+        env.GAMIFICATION_SERVICE_URL,
+        `/households/${input.householdId}/points/leaderboard?month=${encodeURIComponent(input.month)}`,
+        env.INTERNAL_SERVICE_SECRET,
+      );
+      return result.data;
+    }),
+
+  // points.history(memberId) (Épico 6, P1).
+  history: protectedProcedure
+    .input(z.object({ householdId: z.string(), memberId: z.string() }))
+    .query(async ({ input }) => {
+      const result = await callService<{ entries: PointLedgerEntry[] }>(
+        env.GAMIFICATION_SERVICE_URL,
+        `/households/${input.householdId}/points/history/${input.memberId}`,
+        env.INTERNAL_SERVICE_SECRET,
+      );
+      return result.data.entries;
+    }),
 });
