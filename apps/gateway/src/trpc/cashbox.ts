@@ -95,6 +95,18 @@ export const cashboxRouter = router({
       return result.data.entry;
     }),
 
+  // listEntries (Épico 8, P1).
+  listEntries: protectedProcedure
+    .input(z.object({ householdId: z.string() }))
+    .query(async ({ input }) => {
+      const result = await callService<{ entries: CashboxEntry[] }>(
+        env.GAMIFICATION_SERVICE_URL,
+        `/households/${input.householdId}/cashbox/entries`,
+        env.INTERNAL_SERVICE_SECRET,
+      );
+      return result.data.entries;
+    }),
+
   // confirmEntry (Épico 7, P1) — só TREASURER; core/gamification enforcem.
   confirmEntry: protectedProcedure
     .input(z.object({ householdId: z.string(), entryId: z.string() }))

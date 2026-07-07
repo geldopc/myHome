@@ -119,6 +119,28 @@ export async function cashboxRoutes(app: FastifyInstance): Promise<void> {
     },
   );
 
+  // listEntries (Épico 8, P1 — Tela Caixa needs this to show pending
+  // contributions for confirmEntry to act on; the original Épico 7 CRUD
+  // never added a list endpoint, only single-entry create/confirm).
+  app.get<{ Params: { householdId: string } }>(
+    "/households/:householdId/cashbox/entries",
+    async (request, reply) => {
+      const cashbox = await prisma.cashbox.findUnique({
+        where: { householdId: request.params.householdId },
+      });
+      if (!cashbox) {
+        return reply.status(404).send({ error: "This household has no cashbox yet" });
+      }
+
+      const entries = await prisma.cashboxEntry.findMany({
+        where: { cashboxId: cashbox.id },
+        orderBy: { createdAt: "desc" },
+      });
+
+      return reply.send({ entries });
+    },
+  );
+
   // confirmEntry (Épico 7, P1) — TREASURER-only. Only a confirmed entry
   // affects Cashbox.balance.
   app.patch<{ Params: { householdId: string; entryId: string }; Body: ConfirmEntryBody }>(
