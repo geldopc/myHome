@@ -1,0 +1,88 @@
+generator client {
+  provider = "prisma-client-js"
+  // Distinct output per app — see apps/core/prisma/schema.prisma for why
+  // (the npm workspace hoists a single shared node_modules/@prisma/client
+  // by default, which would silently clobber whichever app generated last).
+  output = "../generated/prisma"
+}
+
+// Connection URL is supplied via prisma.config.ts (Prisma 7 no longer
+// supports `url` directly in the datasource block) — see
+// ../prisma.config.ts, which reads GAMIFICATION_DATABASE_URL.
+datasource db {
+  provider = "postgresql"
+}
+
+enum PointLedgerReason {
+  TASK_COMPLETED
+  TASK_EXPIRED_PENALTY
+  MANUAL_ADJUSTMENT
+}
+
+enum CashboxEntryType {
+  DEPOSIT
+  WITHDRAWAL
+}
+
+// Append-only ledger of every point-affecting event for a member.
+// Idempotency for NATS consumers comes from @@unique([reason,
+// sourceEventId]) — sourceEventId is the triggering taskId (or a synthetic
+// id for manual adjustments), so redelivering the same event is a no-op.
+model PointLedger {
+  id            String            @id @default(cuid())
+  householdId   String
+  memberId      String
+  points        Int
+  reason        PointLedgerReason
+  sourceEventId String
+  note          String?           @db.VarChar(280)
+  createdAt     DateTime          @default(now())
+
+  @@unique([reason, sourceEventId])
+  @@index([householdId])
+  @@index([memberId])
+  @@map("point_ledger")
+}
+
+// One collective cash box per household (Épico 7 builds the endpoints on
+// top of this schema — this task only creates the tables).
+model Cashbox {
+  id          String   @id @default(cuid())
+  householdId String   @unique
+  balance     Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  entries CashboxEntry[]
+
+  @@map("cashboxes")
+}
+
+model CashboxEntry {
+  id                String           @id @default(cuid())
+  cashboxId         String
+  cashbox           Cashbox          @relation(fields: [cashboxId], references: [id])
+  type              CashboxEntryType
+  amount            Int
+  note              String?          @db.VarChar(280)
+  createdByMemberId String
+  createdAt         DateTime         @default(now())
+
+  @@index([cashboxId])
+  @@map("cashbox_entries")
+}
+
+// Recorded by the month-end cron (Épico 6, P1 — not this task) once per
+// household per calendar month.
+model MonthlyAward {
+  id             String   @id @default(cuid())
+  householdId    String
+  month          String   @db.VarChar(7)
+  winnerMemberId String
+  totalPoints    Int
+  createdAt      DateTime @default(now())
+
+  @@unique([householdId, month])
+  @@index([householdId])
+  @@map("monthly_awards")
+}
