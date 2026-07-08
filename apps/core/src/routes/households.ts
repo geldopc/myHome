@@ -86,6 +86,25 @@ export async function householdsRoutes(app: FastifyInstance): Promise<void> {
     return reply.status(201).send({ household, member });
   });
 
+  // household.get (Épico 8, P1) — name + inviteCode for the Casa/Perfil
+  // screen. No role check: any member of the household (or, for now, any
+  // caller — there's no session to check membership against yet) can read
+  // basic household info.
+  app.get<{ Params: { householdId: string } }>(
+    "/households/:householdId",
+    async (request, reply) => {
+      const household = await prisma.household.findUnique({
+        where: { id: request.params.householdId },
+      });
+
+      if (!household) {
+        return reply.status(404).send({ error: "Household not found" });
+      }
+
+      return reply.send({ household });
+    },
+  );
+
   // inviteCode: rotateInviteCode (Épico 3, P1) — ADMIN only.
   app.post<{ Params: { householdId: string }; Body: RotateInviteCodeBody }>(
     "/households/:householdId/rotate-invite-code",

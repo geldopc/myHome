@@ -14,6 +14,10 @@ build/
 *.perspectivev3
 !default.perspectivev3
 xcuserdata
+# Xcode auto-generates this inside the .xcodeproj bundle when the project is
+# opened/built directly — distinct from the top-level MyHomeMobile.xcworkspace
+# CocoaPods generates, which is tracked and required.
+ios/MyHomeMobile.xcodeproj/project.xcworkspace/
 *.xccheckout
 *.moved-aside
 DerivedData

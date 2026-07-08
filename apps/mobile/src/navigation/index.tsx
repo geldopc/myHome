@@ -1,6 +1,7 @@
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
 import { CashboxScreen } from "../screens/Cashbox";
+import { HouseholdProfileScreen } from "../screens/HouseholdProfile";
 import { PointsAwardedFeedback } from "../screens/PointsAwardedFeedback";
 import { RankingScreen } from "../screens/Ranking";
 import { TaskCompleteConfirm } from "../screens/TaskCompleteConfirm";
@@ -15,6 +16,7 @@ export type RootStackParamList = {
   Week: undefined;
   Ranking: undefined;
   Cashbox: undefined;
+  HouseholdProfile: undefined;
   TaskList: undefined;
   TaskCreate: undefined;
   TaskDetail: undefined;
@@ -44,6 +46,10 @@ function Cashbox() {
   return <CashboxScreen householdId={PLACEHOLDER_HOUSEHOLD_ID} />;
 }
 
+function HouseholdProfile() {
+  return <HouseholdProfileScreen householdId={PLACEHOLDER_HOUSEHOLD_ID} />;
+}
+
 export function RootNavigator() {
   return (
     <Stack.Navigator initialRouteName="Today">
@@ -51,6 +57,7 @@ export function RootNavigator() {
       <Stack.Screen name="Week" component={Week} />
       <Stack.Screen name="Ranking" component={Ranking} />
       <Stack.Screen name="Cashbox" component={Cashbox} />
+      <Stack.Screen name="HouseholdProfile" component={HouseholdProfile} />
       <Stack.Screen name="TaskList" component={TaskList} />
       <Stack.Screen name="TaskCreate" component={TaskCreate} />
       <Stack.Screen name="TaskDetail" component={TaskDetail} />
