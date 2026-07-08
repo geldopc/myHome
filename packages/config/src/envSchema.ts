@@ -5,6 +5,13 @@ const portSchema = z.coerce.number().int().min(1).max(65535);
 const gatewayEnvSchema = z.object({
   GATEWAY_PORT: portSchema.default(4000),
   GATEWAY_DATABASE_URL: z.string().url(),
+  // better-auth needs its own public-facing origin to build OAuth callback
+  // URLs (e.g. GOOGLE_CLIENT_ID's redirect URI) — without it, it derives
+  // the origin from the incoming request, which breaks the moment a
+  // request arrives from a different host than the one registered with
+  // the OAuth provider (Android emulator's 10.0.2.2 vs iOS/web's
+  // localhost, or any reverse proxy in front of the gateway).
+  BETTER_AUTH_URL: z.string().url().default("http://localhost:4000"),
   BETTER_AUTH_SECRET: z.string().min(1),
   GOOGLE_CLIENT_ID: z.string().min(1),
   GOOGLE_CLIENT_SECRET: z.string().min(1),
