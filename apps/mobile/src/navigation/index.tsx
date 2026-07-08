@@ -69,7 +69,7 @@ function TabsNavigator() {
     <Tab.Navigator
       initialRouteName="Today"
       tabBar={(props) => <TabBar {...props} />}
-      screenOptions={{ tabBarPosition }}
+      screenOptions={{ tabBarPosition, headerShown: false }}
     >
       <Tab.Screen name="Today" component={Today} />
       <Tab.Screen name="Week" component={Week} />

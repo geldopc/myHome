@@ -1,7 +1,37 @@
-import { Badge, Button, Card, EmptyState, ErrorState, ListItem, spacing } from "@myhome/ui";
+import {
+  Badge,
+  Button,
+  Card,
+  EmptyState,
+  ErrorState,
+  ListItem,
+  ScreenHeader,
+  spacing,
+} from "@myhome/ui";
 import { FlatList, StyleSheet, View } from "react-native";
 import { trpc } from "../../lib/trpc";
 import { mondayOfCurrentWeek } from "../../lib/week";
+import { HouseholdLink } from "../../navigation/HouseholdLink";
+
+function greetingForHour(hour: number): string {
+  if (hour < 12) {
+    return "Bom dia";
+  }
+  if (hour < 18) {
+    return "Boa tarde";
+  }
+  return "Boa noite";
+}
+
+function todayLabel(): string {
+  const now = new Date();
+  const date = now.toLocaleDateString("pt-BR", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+  });
+  return `${greetingForHour(now.getHours())} · ${date}`;
+}
 
 export type TodayTask = {
   id: string;
@@ -98,12 +128,24 @@ export function TodayScreen({ householdId }: { householdId: string }) {
     onSuccess: () => utils.task.week.invalidate({ householdId, weekStart }),
   });
 
+  const header = <ScreenHeader title="Hoje" subtitle={todayLabel()} action={<HouseholdLink />} />;
+
   if (query.isPending) {
-    return <EmptyState title="Carregando..." />;
+    return (
+      <View style={styles.flex}>
+        {header}
+        <EmptyState title="Carregando..." />
+      </View>
+    );
   }
 
   if (query.isError) {
-    return <ErrorState title="Não foi possível carregar as tarefas de hoje." />;
+    return (
+      <View style={styles.flex}>
+        {header}
+        <ErrorState title="Não foi possível carregar as tarefas de hoje." />
+      </View>
+    );
   }
 
   const tasks: TodayTask[] = query.data.tasks
@@ -117,10 +159,13 @@ export function TodayScreen({ householdId }: { householdId: string }) {
     }));
 
   return (
-    <TodayTaskList
-      tasks={tasks}
-      onAdvanceStatus={(taskId, status) => setStatus.mutate({ taskId, status })}
-    />
+    <View style={styles.flex}>
+      {header}
+      <TodayTaskList
+        tasks={tasks}
+        onAdvanceStatus={(taskId, status) => setStatus.mutate({ taskId, status })}
+      />
+    </View>
   );
 }
 

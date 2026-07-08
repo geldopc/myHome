@@ -1,9 +1,20 @@
-import { Avatar, Badge, Card, colors, EmptyState, ErrorState, ListItem, spacing } from "@myhome/ui";
+import {
+  Avatar,
+  Badge,
+  Card,
+  colors,
+  EmptyState,
+  ErrorState,
+  ListItem,
+  ScreenHeader,
+  spacing,
+} from "@myhome/ui";
 import { useState } from "react";
 import { FlatList, StyleSheet, Text, View } from "react-native";
 import { shortMemberLabel } from "../../lib/memberLabel";
 import { trpc } from "../../lib/trpc";
 import { mondayOfCurrentWeek } from "../../lib/week";
+import { HouseholdLink } from "../../navigation/HouseholdLink";
 
 const REASON_LABEL: Record<string, string> = {
   TASK_COMPLETED: "Tarefa concluída",
@@ -90,6 +101,7 @@ export function RankingScreen({ householdId }: { householdId: string }) {
   const weekStart = mondayOfCurrentWeek();
   const [expandedMemberId, setExpandedMemberId] = useState<string | null>(null);
 
+  const householdQuery = trpc.household.get.useQuery({ householdId });
   const leaderboardQuery = trpc.points.leaderboard.useQuery({
     householdId,
     month,
@@ -99,45 +111,62 @@ export function RankingScreen({ householdId }: { householdId: string }) {
     weekStart,
   });
 
+  const header = (
+    <ScreenHeader title="Ranking" subtitle={householdQuery.data?.name} action={<HouseholdLink />} />
+  );
+
   if (leaderboardQuery.isPending || weeklyGoalQuery.isPending) {
-    return <EmptyState title="Carregando..." />;
+    return (
+      <View style={styles.flex}>
+        {header}
+        <EmptyState title="Carregando..." />
+      </View>
+    );
   }
 
   if (leaderboardQuery.isError || weeklyGoalQuery.isError) {
-    return <ErrorState title="Não foi possível carregar o ranking." />;
+    return (
+      <View style={styles.flex}>
+        {header}
+        <ErrorState title="Não foi possível carregar o ranking." />
+      </View>
+    );
   }
 
   return (
-    <FlatList
-      testID="ranking-list"
-      style={styles.flex}
-      contentContainerStyle={styles.list}
-      data={leaderboardQuery.data.leaderboard}
-      keyExtractor={(entry) => entry.memberId}
-      ListHeaderComponent={
-        <Card>
-          <Text style={styles.goalTitle}>Meta da semana</Text>
-          <WeeklyGoalBar percent={weeklyGoalQuery.data.percentComplete} />
-          <Text style={styles.goalMeta}>
-            {weeklyGoalQuery.data.completedTasks} de {weeklyGoalQuery.data.totalTasks} tarefas
-            concluídas ({weeklyGoalQuery.data.percentComplete}%)
-          </Text>
-        </Card>
-      }
-      ListEmptyComponent={<EmptyState title="Ninguém pontuou este mês ainda" />}
-      renderItem={({ item, index }) => (
-        <LeaderboardRow
-          householdId={householdId}
-          position={index + 1}
-          memberId={item.memberId}
-          totalPoints={item.totalPoints}
-          expanded={expandedMemberId === item.memberId}
-          onToggle={() =>
-            setExpandedMemberId((current) => (current === item.memberId ? null : item.memberId))
-          }
-        />
-      )}
-    />
+    <View style={styles.flex}>
+      {header}
+      <FlatList
+        testID="ranking-list"
+        style={styles.flex}
+        contentContainerStyle={styles.list}
+        data={leaderboardQuery.data.leaderboard}
+        keyExtractor={(entry) => entry.memberId}
+        ListHeaderComponent={
+          <Card>
+            <Text style={styles.goalTitle}>Meta da semana</Text>
+            <WeeklyGoalBar percent={weeklyGoalQuery.data.percentComplete} />
+            <Text style={styles.goalMeta}>
+              {weeklyGoalQuery.data.completedTasks} de {weeklyGoalQuery.data.totalTasks} tarefas
+              concluídas ({weeklyGoalQuery.data.percentComplete}%)
+            </Text>
+          </Card>
+        }
+        ListEmptyComponent={<EmptyState title="Ninguém pontuou este mês ainda" />}
+        renderItem={({ item, index }) => (
+          <LeaderboardRow
+            householdId={householdId}
+            position={index + 1}
+            memberId={item.memberId}
+            totalPoints={item.totalPoints}
+            expanded={expandedMemberId === item.memberId}
+            onToggle={() =>
+              setExpandedMemberId((current) => (current === item.memberId ? null : item.memberId))
+            }
+          />
+        )}
+      />
+    </View>
   );
 }
 

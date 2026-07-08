@@ -1,9 +1,20 @@
-import { Badge, Button, Card, colors, EmptyState, ErrorState, ListItem, spacing } from "@myhome/ui";
+import {
+  Badge,
+  Button,
+  Card,
+  colors,
+  EmptyState,
+  ErrorState,
+  ListItem,
+  ScreenHeader,
+  spacing,
+} from "@myhome/ui";
 import { useState } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { shortMemberLabel } from "../../lib/memberLabel";
 import { trpc } from "../../lib/trpc";
 import { mondayOfCurrentWeek } from "../../lib/week";
+import { HouseholdLink } from "../../navigation/HouseholdLink";
 
 type TaskStatus = "PENDING" | "DOING" | "DONE" | "EXPIRED";
 
@@ -141,6 +152,7 @@ export function WeekScreen({ householdId }: { householdId: string }) {
   const utils = trpc.useUtils();
   const [draft, setDraft] = useState<DraftAssignment[] | null>(null);
 
+  const householdQuery = trpc.household.get.useQuery({ householdId });
   const weekQuery = trpc.task.week.useQuery({ householdId, weekStart });
   const membersQuery = trpc.household.members.useQuery({ householdId });
 
@@ -154,12 +166,26 @@ export function WeekScreen({ householdId }: { householdId: string }) {
     },
   });
 
+  const header = (
+    <ScreenHeader title="Semana" subtitle={householdQuery.data?.name} action={<HouseholdLink />} />
+  );
+
   if (weekQuery.isPending || membersQuery.isPending) {
-    return <EmptyState title="Carregando..." />;
+    return (
+      <View style={styles.flex}>
+        {header}
+        <EmptyState title="Carregando..." />
+      </View>
+    );
   }
 
   if (weekQuery.isError || membersQuery.isError) {
-    return <ErrorState title="Não foi possível carregar a semana da casa." />;
+    return (
+      <View style={styles.flex}>
+        {header}
+        <ErrorState title="Não foi possível carregar a semana da casa." />
+      </View>
+    );
   }
 
   const eligibleMembers: EligibleMember[] = membersQuery.data
@@ -167,78 +193,81 @@ export function WeekScreen({ householdId }: { householdId: string }) {
     .map((member) => ({ id: member.id, role: member.role }));
 
   return (
-    <ScrollView style={styles.flex} contentContainerStyle={styles.list} testID="week-screen">
-      <Text style={styles.weekRange}>{formatWeekRange(weekStart)}</Text>
+    <View style={styles.flex}>
+      {header}
+      <ScrollView style={styles.flex} contentContainerStyle={styles.list} testID="week-screen">
+        <Text style={styles.weekRange}>{formatWeekRange(weekStart)}</Text>
 
-      <WeekGrid tasks={weekQuery.data.tasks} />
+        <WeekGrid tasks={weekQuery.data.tasks} />
 
-      <Card>
-        <Text style={styles.sectionTitle}>Distribuição da semana (admin)</Text>
-        {!draft ? (
-          <View style={styles.actionRow}>
-            <Button
-              label="Gerar distribuição"
-              testID="generate-distribution-button"
-              onPress={() => distribute.mutate({ householdId, weekStart })}
-            />
-          </View>
-        ) : (
-          <>
-            {draft.length === 0 ? (
-              <EmptyState title="Nenhum template disponível para distribuir" />
-            ) : null}
-            {draft.map((assignment) => (
-              <DraftAssignmentRow
-                key={assignment.templateId}
-                assignment={assignment}
-                eligibleMembers={eligibleMembers}
-                onReassign={(memberId) =>
-                  setDraft((current) =>
-                    current
-                      ? current.map((a) =>
-                          a.templateId === assignment.templateId ? { ...a, memberId } : a,
-                        )
-                      : current,
-                  )
-                }
-              />
-            ))}
+        <Card>
+          <Text style={styles.sectionTitle}>Distribuição da semana (admin)</Text>
+          {!draft ? (
             <View style={styles.actionRow}>
               <Button
-                label="Cancelar"
-                variant="secondary"
-                testID="cancel-distribution-button"
-                onPress={() => setDraft(null)}
-              />
-              <Button
-                label="Confirmar distribuição"
-                testID="confirm-distribution-button"
-                onPress={() =>
-                  draft && draft.length > 0
-                    ? assign.mutate({
-                        householdId,
-                        weekStart,
-                        assignments: draft.map((a) => ({
-                          templateId: a.templateId,
-                          memberId: a.memberId,
-                        })),
-                      })
-                    : undefined
-                }
+                label="Gerar distribuição"
+                testID="generate-distribution-button"
+                onPress={() => distribute.mutate({ householdId, weekStart })}
               />
             </View>
-          </>
-        )}
-        {distribute.isError ? (
-          <Text style={styles.errorText}>Não foi possível gerar a distribuição.</Text>
-        ) : null}
-        {assign.isError ? (
-          <Text style={styles.errorText}>
-            Não foi possível confirmar (talvez você não seja ADMIN).
-          </Text>
-        ) : null}
-      </Card>
-    </ScrollView>
+          ) : (
+            <>
+              {draft.length === 0 ? (
+                <EmptyState title="Nenhum template disponível para distribuir" />
+              ) : null}
+              {draft.map((assignment) => (
+                <DraftAssignmentRow
+                  key={assignment.templateId}
+                  assignment={assignment}
+                  eligibleMembers={eligibleMembers}
+                  onReassign={(memberId) =>
+                    setDraft((current) =>
+                      current
+                        ? current.map((a) =>
+                            a.templateId === assignment.templateId ? { ...a, memberId } : a,
+                          )
+                        : current,
+                    )
+                  }
+                />
+              ))}
+              <View style={styles.actionRow}>
+                <Button
+                  label="Cancelar"
+                  variant="secondary"
+                  testID="cancel-distribution-button"
+                  onPress={() => setDraft(null)}
+                />
+                <Button
+                  label="Confirmar distribuição"
+                  testID="confirm-distribution-button"
+                  onPress={() =>
+                    draft && draft.length > 0
+                      ? assign.mutate({
+                          householdId,
+                          weekStart,
+                          assignments: draft.map((a) => ({
+                            templateId: a.templateId,
+                            memberId: a.memberId,
+                          })),
+                        })
+                      : undefined
+                  }
+                />
+              </View>
+            </>
+          )}
+          {distribute.isError ? (
+            <Text style={styles.errorText}>Não foi possível gerar a distribuição.</Text>
+          ) : null}
+          {assign.isError ? (
+            <Text style={styles.errorText}>
+              Não foi possível confirmar (talvez você não seja ADMIN).
+            </Text>
+          ) : null}
+        </Card>
+      </ScrollView>
+    </View>
   );
 }
 
