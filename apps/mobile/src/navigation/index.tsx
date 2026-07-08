@@ -1,3 +1,5 @@
+import { useLayout } from "@myhome/ui";
+import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
 import { CashboxScreen } from "../screens/Cashbox";
@@ -10,12 +12,17 @@ import { TaskDetail } from "../screens/TaskDetail";
 import { TaskList } from "../screens/TaskList";
 import { TodayScreen } from "../screens/Today";
 import { WeekScreen } from "../screens/Week";
+import { TabBar } from "./TabBar";
 
-export type RootStackParamList = {
+export type TabParamList = {
   Today: undefined;
   Week: undefined;
   Ranking: undefined;
   Cashbox: undefined;
+};
+
+export type RootStackParamList = {
+  Tabs: undefined;
   HouseholdProfile: undefined;
   TaskList: undefined;
   TaskCreate: undefined;
@@ -24,6 +31,7 @@ export type RootStackParamList = {
   PointsAwardedFeedback: undefined;
 };
 
+const Tab = createBottomTabNavigator<TabParamList>();
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 // householdId is hardcoded until Onboarding/Login (Épico 8, blocked on
@@ -50,23 +58,49 @@ function HouseholdProfile() {
   return <HouseholdProfileScreen householdId={PLACEHOLDER_HOUSEHOLD_ID} />;
 }
 
+// Persistent tab bar (phone) / rail (tablet, width >= 768 via useLayout())
+// linking Today/Week/Ranking/Cashbox — replaces the previous
+// programmatic-only navigation between these 4 screens (Épico 8, P0).
+function TabsNavigator() {
+  const { deviceType } = useLayout();
+  const tabBarPosition = deviceType === "tablet" || deviceType === "tv" ? "left" : "bottom";
+
+  return (
+    <Tab.Navigator
+      initialRouteName="Today"
+      tabBar={(props) => <TabBar {...props} />}
+      screenOptions={{ tabBarPosition }}
+    >
+      <Tab.Screen name="Today" component={Today} />
+      <Tab.Screen name="Week" component={Week} />
+      <Tab.Screen name="Ranking" component={Ranking} />
+      <Tab.Screen name="Cashbox" component={Cashbox} />
+    </Tab.Navigator>
+  );
+}
+
 export function RootNavigator() {
   return (
-    <Stack.Navigator initialRouteName="Today">
-      <Stack.Screen name="Today" component={Today} />
-      <Stack.Screen name="Week" component={Week} />
-      <Stack.Screen name="Ranking" component={Ranking} />
-      <Stack.Screen name="Cashbox" component={Cashbox} />
-      <Stack.Screen name="HouseholdProfile" component={HouseholdProfile} />
-      <Stack.Screen name="TaskList" component={TaskList} />
-      <Stack.Screen name="TaskCreate" component={TaskCreate} />
-      <Stack.Screen name="TaskDetail" component={TaskDetail} />
+    <Stack.Navigator initialRouteName="Tabs" screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="Tabs" component={TabsNavigator} />
+      <Stack.Screen
+        name="HouseholdProfile"
+        component={HouseholdProfile}
+        options={{ headerShown: true }}
+      />
+      <Stack.Screen name="TaskList" component={TaskList} options={{ headerShown: true }} />
+      <Stack.Screen name="TaskCreate" component={TaskCreate} options={{ headerShown: true }} />
+      <Stack.Screen name="TaskDetail" component={TaskDetail} options={{ headerShown: true }} />
       <Stack.Screen
         name="TaskCompleteConfirm"
         component={TaskCompleteConfirm}
-        options={{ presentation: "modal" }}
+        options={{ presentation: "modal", headerShown: true }}
       />
-      <Stack.Screen name="PointsAwardedFeedback" component={PointsAwardedFeedback} />
+      <Stack.Screen
+        name="PointsAwardedFeedback"
+        component={PointsAwardedFeedback}
+        options={{ headerShown: true }}
+      />
     </Stack.Navigator>
   );
 }

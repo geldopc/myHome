@@ -41,6 +41,13 @@ export default defineConfig({
           "react-native/Libraries/Utilities/codegenNativeComponent": codegenStubPath,
           "react-native": "react-native-web",
         },
+        // Same reason as the alias above: Rolldown's scanner doesn't fall
+        // back to the top-level `resolve.extensions` — packages that ship
+        // platform-specific files with no plain `.js` fallback (e.g.
+        // react-native-screens' Tabs* components: only `.ios.js`/
+        // `.android.js`/`.web.js`) fail to resolve during dep
+        // optimization without this repeated here.
+        extensions: [".web.tsx", ".web.ts", ".web.js", ".tsx", ".ts", ".js"],
       },
     },
   },
