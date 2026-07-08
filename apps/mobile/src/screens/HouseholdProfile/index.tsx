@@ -1,5 +1,6 @@
 import { Badge, Button, Card, colors, EmptyState, ErrorState, ListItem, spacing } from "@myhome/ui";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { shortMemberLabel } from "../../lib/memberLabel";
 import { trpc } from "../../lib/trpc";
@@ -63,6 +64,7 @@ function MemberRow({
 // non-ADMIN callers, same pattern as the other Épico 8 screens, since
 // there's no session to read the acting member's role from client-side.
 export function HouseholdProfileScreen({ householdId }: { householdId: string }) {
+  const { t } = useTranslation();
   const utils = trpc.useUtils();
   const [expandedMemberId, setExpandedMemberId] = useState<string | null>(null);
   const [templateName, setTemplateName] = useState("");
@@ -90,7 +92,7 @@ export function HouseholdProfileScreen({ householdId }: { householdId: string })
   });
 
   if (householdQuery.isPending || membersQuery.isPending || templatesQuery.isPending) {
-    return <EmptyState title="Carregando..." />;
+    return <EmptyState title={t("loading")} />;
   }
 
   if (householdQuery.isError || membersQuery.isError || templatesQuery.isError) {

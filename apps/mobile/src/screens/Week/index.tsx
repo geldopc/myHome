@@ -10,6 +10,7 @@ import {
   spacing,
 } from "@myhome/ui";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { shortMemberLabel } from "../../lib/memberLabel";
 import { trpc } from "../../lib/trpc";
@@ -148,6 +149,7 @@ function DraftAssignmentRow({
 // it needs an authenticated session, blocked on the same external OAuth
 // setup as Épico 2.
 export function WeekScreen({ householdId }: { householdId: string }) {
+  const { t } = useTranslation();
   const weekStart = mondayOfCurrentWeek();
   const utils = trpc.useUtils();
   const [draft, setDraft] = useState<DraftAssignment[] | null>(null);
@@ -174,7 +176,7 @@ export function WeekScreen({ householdId }: { householdId: string }) {
     return (
       <View style={styles.flex}>
         {header}
-        <EmptyState title="Carregando..." />
+        <EmptyState title={t("loading")} />
       </View>
     );
   }

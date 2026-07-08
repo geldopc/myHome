@@ -26,6 +26,7 @@ export type { EmptyStateProps } from "./EmptyState";
 export { EmptyState } from "./EmptyState";
 export type { ErrorStateProps } from "./ErrorState";
 export { ErrorState } from "./ErrorState";
+export { initI18n } from "./i18n";
 export type { ListItemProps } from "./ListItem";
 export { ListItem } from "./ListItem";
 export type { MarkDoneButtonProps } from "./MarkDoneButton";

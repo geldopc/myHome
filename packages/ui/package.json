@@ -8,6 +8,11 @@
   "scripts": {
     "typecheck": "tsc --noEmit"
   },
+  "dependencies": {
+    "@myhome/locales": "0.0.1",
+    "i18next": "^25.7.4",
+    "react-i18next": "^16.4.0"
+  },
   "peerDependencies": {
     "react": "*",
     "react-native": "*"

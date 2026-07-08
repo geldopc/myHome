@@ -9,10 +9,13 @@
  * @format
  */
 
+import { initI18n } from "@myhome/ui";
 import { NavigationContainer } from "@react-navigation/native";
 import { StatusBar, useColorScheme } from "react-native";
 import { TRPCProvider } from "./src/lib/TRPCProvider";
 import { RootNavigator } from "./src/navigation";
+
+initI18n();
 
 function App() {
   const isDarkMode = useColorScheme() === "dark";

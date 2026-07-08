@@ -8,6 +8,7 @@ import {
   ScreenHeader,
   spacing,
 } from "@myhome/ui";
+import { useTranslation } from "react-i18next";
 import { FlatList, StyleSheet, View } from "react-native";
 import { trpc } from "../../lib/trpc";
 import { mondayOfCurrentWeek } from "../../lib/week";
@@ -121,6 +122,7 @@ export function TodayTaskList({ tasks, onAdvanceStatus }: TodayTaskListProps) {
 // also unverified here: it needs an authenticated session, which is
 // blocked on the same external OAuth setup as Épico 2.
 export function TodayScreen({ householdId }: { householdId: string }) {
+  const { t } = useTranslation();
   const weekStart = mondayOfCurrentWeek();
   const utils = trpc.useUtils();
   const query = trpc.task.week.useQuery({ householdId, weekStart });
@@ -134,7 +136,7 @@ export function TodayScreen({ householdId }: { householdId: string }) {
     return (
       <View style={styles.flex}>
         {header}
-        <EmptyState title="Carregando..." />
+        <EmptyState title={t("loading")} />
       </View>
     );
   }

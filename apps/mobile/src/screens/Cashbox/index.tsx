@@ -11,6 +11,7 @@ import {
   spacing,
 } from "@myhome/ui";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { trpc } from "../../lib/trpc";
 import { HouseholdLink } from "../../navigation/HouseholdLink";
@@ -31,6 +32,7 @@ function formatCents(cents: number): string {
 // client-side, since there's no session to read it from yet (same OAuth
 // blocker as the rest of Épico 8).
 export function CashboxScreen({ householdId }: { householdId: string }) {
+  const { t } = useTranslation();
   const [amountInput, setAmountInput] = useState("");
   const utils = trpc.useUtils();
 
@@ -63,7 +65,7 @@ export function CashboxScreen({ householdId }: { householdId: string }) {
     return (
       <View style={styles.flex}>
         {header}
-        <EmptyState title="Carregando..." />
+        <EmptyState title={t("loading")} />
       </View>
     );
   }

@@ -10,6 +10,7 @@ import {
   spacing,
 } from "@myhome/ui";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { FlatList, StyleSheet, Text, View } from "react-native";
 import { shortMemberLabel } from "../../lib/memberLabel";
 import { trpc } from "../../lib/trpc";
@@ -97,6 +98,7 @@ function LeaderboardRow({
 // Today/Onboarding); verified visually here with mocked leaderboard/
 // weeklyGoal data instead.
 export function RankingScreen({ householdId }: { householdId: string }) {
+  const { t } = useTranslation();
   const month = currentMonth();
   const weekStart = mondayOfCurrentWeek();
   const [expandedMemberId, setExpandedMemberId] = useState<string | null>(null);
@@ -119,7 +121,7 @@ export function RankingScreen({ householdId }: { householdId: string }) {
     return (
       <View style={styles.flex}>
         {header}
-        <EmptyState title="Carregando..." />
+        <EmptyState title={t("loading")} />
       </View>
     );
   }
