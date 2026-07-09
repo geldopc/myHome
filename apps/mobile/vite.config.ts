@@ -35,6 +35,14 @@ export default defineConfig({
     // invalidate when only this config or the stub file changes — force a
     // fresh optimize on every start and give it the same alias explicitly.
     force: true,
+    exclude: [
+      "expo-secure-store",
+      "expo-web-browser",
+      "expo-linking",
+      "expo-network",
+      "expo-constants",
+      "@better-auth/expo/client",
+    ],
     rolldownOptions: {
       resolve: {
         alias: {

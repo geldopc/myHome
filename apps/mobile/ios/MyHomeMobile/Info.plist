@@ -18,6 +18,10 @@
 	<string>$(PRODUCT_NAME)</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
+	<!-- react-native-app-auth redirect scheme for Google sign-in. Fill in
+	     with the "iOS URL scheme" value Google Cloud Console shows on the
+	     iOS-type OAuth client's details page (format:
+	     com.googleusercontent.apps.<client-id>) once that client exists. -->
 	<key>CFBundleShortVersionString</key>
 	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleSignature</key>

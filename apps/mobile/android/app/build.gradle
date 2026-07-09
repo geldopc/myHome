@@ -85,6 +85,10 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
         versionName "1.0"
+        // react-native-app-auth's RedirectUriReceiverActivity needs this to
+        // register the OAuth redirect scheme — matches the Android OAuth
+        // client's package name convention (see googleAuthConfig.ts).
+        manifestPlaceholders = [appAuthRedirectScheme: 'com.myhome.mobile']
     }
     signingConfigs {
         debug {

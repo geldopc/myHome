@@ -15,6 +15,20 @@ const gatewayEnvSchema = z.object({
   BETTER_AUTH_SECRET: z.string().min(1),
   GOOGLE_CLIENT_ID: z.string().min(1),
   GOOGLE_CLIENT_SECRET: z.string().min(1),
+  // apps/mobile's native Android/iOS OAuth clients (react-native-app-auth
+  // talks to Google directly, no client secret on-device) — their ID
+  // tokens carry a different `aud` claim than the Web client above, so
+  // they have to be listed as additional valid audiences. Comma-separated
+  // since env vars are flat strings; empty until those clients exist.
+  GOOGLE_NATIVE_CLIENT_IDS: z
+    .string()
+    .default("")
+    .transform((value) =>
+      value
+        .split(",")
+        .map((id) => id.trim())
+        .filter(Boolean),
+    ),
   APPLE_CLIENT_ID: z.string().min(1),
   APPLE_CLIENT_SECRET: z.string().min(1),
   INTERNAL_SERVICE_SECRET: z.string().min(1),

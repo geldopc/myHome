@@ -1,9 +1,11 @@
-import { useLayout } from "@myhome/ui";
+import { EmptyState, useLayout } from "@myhome/ui";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
+import { authClient } from "../lib/authClient";
 import { CashboxScreen } from "../screens/Cashbox";
 import { HouseholdProfileScreen } from "../screens/HouseholdProfile";
+import { OnboardingScreen } from "../screens/Onboarding";
 import { PointsAwardedFeedback } from "../screens/PointsAwardedFeedback";
 import { RankingScreen } from "../screens/Ranking";
 import { TaskCompleteConfirm } from "../screens/TaskCompleteConfirm";
@@ -33,9 +35,11 @@ export type RootStackParamList = {
 
 const Tab = createBottomTabNavigator<TabParamList>();
 const Stack = createNativeStackNavigator<RootStackParamList>();
+const AuthStack = createNativeStackNavigator();
 
-// householdId is hardcoded until Onboarding/Login (Épico 8, blocked on
-// native OAuth) resolves a real session and household.
+// householdId is still hardcoded — Onboarding now resolves a real Google
+// session (see RootNavigator below), but "criar casa / entrar via QR" is
+// separate, not-yet-built scope, so there's no real household to read yet.
 const PLACEHOLDER_HOUSEHOLD_ID = "placeholder-household-id";
 
 function Today() {
@@ -79,7 +83,26 @@ function TabsNavigator() {
   );
 }
 
+// Session-gated root: shows Onboarding (Google login) until a real
+// session exists, then swaps to the authenticated stack. Remounting the
+// whole navigator tree on session change (rather than juggling
+// initialRouteName post-mount) is the standard React Navigation
+// auth-flow pattern.
 export function RootNavigator() {
+  const { data: session, isPending } = authClient.useSession();
+
+  if (isPending) {
+    return <EmptyState title="Carregando..." />;
+  }
+
+  if (!session) {
+    return (
+      <AuthStack.Navigator screenOptions={{ headerShown: false }}>
+        <AuthStack.Screen name="Onboarding" component={OnboardingScreen} />
+      </AuthStack.Navigator>
+    );
+  }
+
   return (
     <Stack.Navigator initialRouteName="Tabs" screenOptions={{ headerShown: false }}>
       <Stack.Screen name="Tabs" component={TabsNavigator} />
