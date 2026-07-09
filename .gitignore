@@ -21,3 +21,10 @@ android/local.properties
 
 # coverage
 coverage
+
+# AI reference docs
+plans/
+advisor-plans/
+.claude/
+CLAUDE.md
+docs/superpowers/
